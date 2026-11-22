@@ -78,6 +78,33 @@
   .intro-meta i{width:3px;height:3px;border-radius:50%;background:#5b4e66;display:block}
   .intro-tip{margin:28px auto 0;font-size:11.5px;line-height:2;color:#6f6279;max-width:380px}
 
+  /* ---------- 模式选择 ---------- */
+  .mode-pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:540px;margin:0 auto}
+  .mode-card{
+    position:relative;text-align:left;padding:20px 20px 20px;border-radius:18px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);color:#e9e0ef;
+    font-family:inherit;display:block;
+    transition:transform .18s ease,border-color .2s ease,background .2s ease,box-shadow .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mode-card:hover{transform:translateY(-2px);border-color:rgba(255,111,165,.45);background:rgba(255,111,165,.06)}
+  .mode-card:active{transform:scale(.985)}
+  .mode-card.primary{
+    background:linear-gradient(160deg,rgba(255,111,165,.17),rgba(179,136,255,.12));
+    border-color:rgba(255,111,165,.42);
+    box-shadow:0 20px 44px -28px rgba(255,111,165,.95);
+  }
+  .mode-badge{display:block;font-size:9px;letter-spacing:.2em;color:#cba8e0;font-weight:700;margin-bottom:9px}
+  .mode-name{display:block;font-size:17px;font-weight:800;letter-spacing:.01em;margin-bottom:7px}
+  .mode-card.primary .mode-name{
+    background:linear-gradient(100deg,#fff 10%,#ffb3cd 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .mode-desc{display:block;font-size:11.5px;line-height:1.75;color:#9a8ca5}
+  .mode-arrow{position:absolute;right:16px;bottom:16px;font-size:14px;color:#ff9cc1;transition:transform .2s ease}
+  .mode-card:hover .mode-arrow{transform:translateX(3px)}
+  @media (max-width:560px){.mode-pick{grid-template-columns:1fr;gap:11px}}
+
   /* ---------- 按钮 ---------- */
   .btn{
     appearance:none;border:1px solid transparent;cursor:pointer;font-family:inherit;
@@ -117,6 +144,13 @@
   .q-card{padding:32px 30px 28px}
   .q-card.swap{animation:swapIn .35s cubic-bezier(.2,.8,.2,1) both}
   @keyframes swapIn{from{opacity:0;transform:translateY(10px) scale(.996)}to{opacity:1;transform:none}}
+  .q-who{
+    display:inline-block;font-size:10px;letter-spacing:.16em;font-weight:700;
+    color:#ffb3cd;background:rgba(255,111,165,.1);border:1px solid rgba(255,111,165,.25);
+    padding:4px 11px;border-radius:999px;margin-bottom:14px;
+  }
+  .q-who[data-who="cousin"]{color:#c4b5fd;background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.28)}
+  .q-who[data-who="tang"]{color:#9fd8c4;background:rgba(120,200,170,.09);border-color:rgba(120,200,170,.25)}
   .q-title{font-size:clamp(19px,2.7vw,23px);line-height:1.62;margin:0 0 25px;font-weight:700;letter-spacing:.01em}
   .options{display:grid;gap:11px}
   .opt{
@@ -159,7 +193,12 @@
     background:linear-gradient(100deg,#fff 14%,var(--lv,#ff4f8b));
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .result-en{font-size:9.5px;letter-spacing:.3em;color:#7d6f88;font-weight:700;margin-bottom:16px}
+  .result-en{font-size:9.5px;letter-spacing:.3em;color:#7d6f88;font-weight:700;margin-bottom:10px}
+  .result-mode{
+    display:inline-block;font-size:10px;letter-spacing:.16em;color:#9a8ca5;font-weight:700;
+    border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);
+    padding:5px 12px;border-radius:999px;margin-bottom:16px;
+  }
   .result-tagline{color:var(--muted);font-size:14px;margin:0 auto;max-width:430px;line-height:1.8}
 
   .score-band{display:flex;align-items:center;gap:28px;padding:24px 28px;margin-bottom:16px}
@@ -259,24 +298,38 @@
       <div class="intro">
         <div class="kicker">SISTER COMPLEX TEST</div>
         <h1 class="intro-title"><span class="grad">妹控</span>程度测试</h1>
-        <p class="intro-sub">30 道题，测测你对你妹妹的真实态度。<br>凭第一直觉作答，没有标准答案。</p>
+        <p class="intro-sub">对亲妹、表妹、堂妹，你的态度到底差多少？<br>凭第一直觉作答，没有标准答案。</p>
         <div class="intro-meta">
-          <span>30 道题</span><i></i><span>约 3 分钟</span><i></i><span>5 个等级</span>
+          <span>快速 10 题</span><i></i><span>完整 30 题</span><i></i><span>5 个等级</span>
         </div>
-        <button class="btn primary big" id="startBtn" type="button">开始测试 →</button>
-        <p class="intro-tip">没有妹妹？也可以代入想象作答。<br>本测试仅供娱乐，请勿当真。</p>
+        <div class="mode-pick">
+          <button class="mode-card primary" data-mode="quick" type="button">
+            <span class="mode-badge">QUICK · 10 Q</span>
+            <span class="mode-name">快速测试</span>
+            <span class="mode-desc">10 道题，约 1 分钟<br>先看个大概</span>
+            <span class="mode-arrow">→</span>
+          </button>
+          <button class="mode-card" data-mode="full" type="button">
+            <span class="mode-badge">FULL · 30 Q</span>
+            <span class="mode-name">完整测试</span>
+            <span class="mode-desc">30 道题，约 3 分钟<br>五个维度全解析</span>
+            <span class="mode-arrow">→</span>
+          </button>
+        </div>
+        <p class="intro-tip">没有亲妹妹？也可以代入表妹、堂妹作答。<br>本测试仅供娱乐，请勿当真。</p>
       </div>
     </section>
 
     <!-- 答题 -->
     <section class="screen" id="screenQuiz">
       <div class="quiz-head">
-        <span class="quiz-step">QUESTION <b id="qIndex">01</b> / 30</span>
+        <span class="quiz-step">QUESTION <b id="qIndex">01</b> / <b id="qTotal">30</b></span>
         <span class="quiz-remain" id="qRemain">剩余 29 题</span>
       </div>
       <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
 
       <div class="panel q-card" id="qCard">
+        <div class="q-who" id="qWho"></div>
         <h2 class="q-title" id="qTitle"></h2>
         <div class="options" id="options"></div>
       </div>
@@ -294,6 +347,7 @@
           <div class="lv-badge"><span class="lv-dot"></span><span id="lvText">LEVEL 05</span></div>
           <h1 class="result-name" id="resultName"></h1>
           <div class="result-en" id="resultEn"></div>
+          <div class="result-mode" id="resultMode"></div>
           <p class="result-tagline" id="resultTagline"></p>
         </div>
 
@@ -421,185 +475,194 @@
   ];
 
   const QUESTIONS = [
-    { dim: 'close', q: '早上妹妹路过你房间，喊了一声「哥，我出门了」。你：', options: [
+    /* ---------- close 亲密指数 ---------- */
+    { id: 1, dim: 'close', who: 'sister', quick: true, q: '早上妹妹路过你房间，喊了一声「哥，我出门了」。你：', options: [
       { t: '眼皮都没抬，继续睡', s: 0 },
       { t: '敷衍地「嗯」一声', s: 1 },
       { t: '爬起来问一句「早饭吃了吗」', s: 2 },
       { t: '立刻清醒，冲到门口「路上小心，放学我来接你」', s: 3 }
     ]},
-    { dim: 'guard', q: '妹妹在学校被同学欺负，哭着回到家。你：', options: [
-      { t: '「自己解决，别烦我」', s: 0 },
-      { t: '「跟老师说了吗」', s: 1 },
-      { t: '「谁干的？名字告诉我」', s: 2 },
-      { t: '抓起外套就要去学校找人', s: 3 }
-    ]},
-    { dim: 'own', q: '妹妹随口提到班里有个男生对她特别好。你：', options: [
-      { t: '「哦」，继续干自己的事', s: 0 },
-      { t: '「他谁啊」', s: 1 },
-      { t: '开始盘问细节，默默记下这个名字', s: 2 },
-      { t: '第二天提前去学校门口接她，顺便「看看」那个人', s: 3 }
-    ]},
-    { dim: 'dream', q: '看动漫或小说时，出现兄妹互相照顾的桥段。你：', options: [
-      { t: '直接快进，尴尬', s: 0 },
-      { t: '没什么感觉', s: 1 },
-      { t: '心里有点微妙的触动', s: 2 },
-      { t: '代入自己和妹妹，嘴角疯狂上扬', s: 3 }
-    ]},
-    { dim: 'tsun', q: '亲戚当着你的面夸你妹妹「越长越漂亮了」。你嘴上说：', options: [
-      { t: '「她有什么好夸的」', s: 0 },
-      { t: '「还行吧」', s: 1 },
-      { t: '「那当然」', s: 2 },
-      { t: '「您眼光真好」，然后开始疯狂安利', s: 3 }
-    ]},
-    { dim: 'close', q: '周末，你和妹妹在客厅同处两小时。你：', options: [
-      { t: '各干各的，一句话都没有', s: 0 },
-      { t: '偶尔搭两句话', s: 1 },
-      { t: '找借口凑过去看她手机', s: 2 },
-      { t: '全程找话题，她走到哪你跟到哪', s: 3 }
-    ]},
-    { dim: 'guard', q: '妹妹考试成绩一塌糊涂，垂头丧气地回家。你：', options: [
-      { t: '「活该，谁让你不复习」', s: 0 },
-      { t: '「下次努力吧」', s: 1 },
-      { t: '坐下来帮她分析错题，讲了一晚上', s: 2 },
-      { t: '先带她吃好吃的，绝口不提成绩', s: 3 }
-    ]},
-    { dim: 'own', q: '你发现妹妹的手机壁纸是她和闺蜜的合照。你：', options: [
-      { t: '无所谓', s: 0 },
-      { t: '「还行」', s: 1 },
-      { t: '「怎么不跟我拍一张」', s: 2 },
-      { t: '偷偷把壁纸换成了你们的合照', s: 3 }
-    ]},
-    { dim: 'dream', q: '深夜路过妹妹房间，发现门没关严。你：', options: [
-      { t: '顺手把门带上', s: 0 },
-      { t: '看一眼确认她没事', s: 1 },
-      { t: '在门口站了一会儿', s: 2 },
-      { t: '轻手轻脚进去，帮她掖好被子', s: 3 }
-    ]},
-    { dim: 'tsun', q: '妹妹不小心弄坏了你珍藏的手办或游戏存档。你：', options: [
-      { t: '当场爆炸，冷战三天', s: 0 },
-      { t: '骂她一顿', s: 1 },
-      { t: '心疼得要死，嘴上说「没事」', s: 2 },
-      { t: '「没事没事，本来就打算换了」，然后一个人在房间心疼', s: 3 }
-    ]},
-    { dim: 'close', q: '妹妹发来微信「在吗」。你：', options: [
+    { id: 2, dim: 'close', who: 'sister', quick: false, q: '妹妹发来微信「在吗」。你：', options: [
       { t: '隔两小时回一个「？」', s: 0 },
       { t: '正常回「怎么了」', s: 1 },
       { t: '秒回，还追问一堆', s: 2 },
       { t: '秒回加打电话：「出什么事了」', s: 3 }
     ]},
-    { dim: 'guard', q: '妹妹说想学骑自行车。你：', options: [
-      { t: '「摔了别找我」', s: 0 },
-      { t: '「注意安全」', s: 1 },
-      { t: '全程扶着后座跟着跑', s: 2 },
-      { t: '提前买好护具、清空小区空地、规划好教学路线', s: 3 }
+    { id: 3, dim: 'close', who: 'cousin', quick: true, q: '过年回老家，表妹也来了，正窝在沙发上刷手机。你：', options: [
+      { t: '打个招呼就回房间', s: 0 },
+      { t: '「好久不见」，然后各玩各的', s: 1 },
+      { t: '坐过去问一句「最近在追什么剧」', s: 2 },
+      { t: '主动张罗：「走，带你去吃镇上那家老店」', s: 3 }
     ]},
-    { dim: 'own', q: '妹妹和别人聊得热火朝天，完全没注意你。你：', options: [
-      { t: '玩自己的，无所谓', s: 0 },
-      { t: '偶尔插一句嘴', s: 1 },
-      { t: '「你们在聊什么」，凑过去', s: 2 },
-      { t: '心里不是滋味，找个借口把她叫走', s: 3 }
+    { id: 4, dim: 'close', who: 'cousin', quick: false, q: '表妹暑假来你家住两周。第一天晚上，她问你 WiFi 密码。你：', options: [
+      { t: '报完密码就回房', s: 0 },
+      { t: '顺便说一句「有事叫我」', s: 1 },
+      { t: '帮她连好，还问「要不要一起看个电影」', s: 2 },
+      { t: '把零食、充电器、备用钥匙全给她备齐了', s: 3 }
     ]},
-    { dim: 'dream', q: '有人问你「你妹妹好看吗」。你：', options: [
-      { t: '「就那样吧」', s: 0 },
-      { t: '「还行」', s: 1 },
-      { t: '「挺可爱的」', s: 2 },
-      { t: '「我妹妹天下第一可爱」', s: 3 }
+    { id: 5, dim: 'close', who: 'tang', quick: false, q: '家族群里堂妹发了条「有没有人陪我打游戏」。你：', options: [
+      { t: '假装没看见', s: 0 },
+      { t: '回个「加油」', s: 1 },
+      { t: '「我来」，然后开黑一晚上', s: 2 },
+      { t: '秒回「上号」，还顺手给她买了皮肤', s: 3 }
     ]},
-    { dim: 'tsun', q: '妹妹抱着你的胳膊说「哥你最好了」。你：', options: [
-      { t: '「少来这套，想要什么直说」', s: 0 },
-      { t: '「嗯」', s: 1 },
-      { t: '嘴上嫌弃，心里美滋滋', s: 2 },
-      { t: '「再说一遍」', s: 3 }
+    { id: 6, dim: 'close', who: 'tang', quick: false, q: '堂妹考到你的城市读大学，第一次出远门。你：', options: [
+      { t: '「有事找辅导员」', s: 0 },
+      { t: '微信发个定位：「到了说一声」', s: 1 },
+      { t: '去车站接她，顺便把宿舍安顿好', s: 2 },
+      { t: '提前一周列好「在这座城市遇到麻烦该找谁」的清单', s: 3 }
     ]},
-    { dim: 'close', q: '妹妹在厨房给自己煮泡面。你：', options: [
-      { t: '路过，看都不看', s: 0 },
-      { t: '顺口说一句「多煮一份」', s: 1 },
-      { t: '站旁边看她煮，顺便递个碗', s: 2 },
-      { t: '抢过来自己做，「你去坐着等吃」', s: 3 }
+
+    /* ---------- guard 守护指数 ---------- */
+    { id: 7, dim: 'guard', who: 'sister', quick: true, q: '妹妹在学校被同学欺负，哭着回到家。你：', options: [
+      { t: '「自己解决，别烦我」', s: 0 },
+      { t: '「跟老师说了吗」', s: 1 },
+      { t: '「谁干的？名字告诉我」', s: 2 },
+      { t: '抓起外套就要去学校找人', s: 3 }
     ]},
-    { dim: 'guard', q: '妹妹生病了，躺在床上没精神。你：', options: [
-      { t: '让她多喝热水', s: 0 },
-      { t: '帮她买药', s: 1 },
-      { t: '煮粥、量体温、盯着她吃药，全套', s: 2 },
-      { t: '请假在家守着，一小时摸一次额头', s: 3 }
+    { id: 8, dim: 'guard', who: 'sister', quick: false, q: '半夜妹妹发烧，家里只有你和她。你：', options: [
+      { t: '「多喝热水，明天再说」', s: 0 },
+      { t: '把退烧药找出来递给她', s: 1 },
+      { t: '量体温、喂药，守到她退烧', s: 2 },
+      { t: '直接背她去医院，一晚上没合眼', s: 3 }
     ]},
-    { dim: 'own', q: '妹妹说以后想交男朋友。你：', options: [
-      { t: '「随便你」', s: 0 },
-      { t: '「大学再说吧」', s: 1 },
-      { t: '半开玩笑：「得过我这关」', s: 2 },
-      { t: '认真地盯着她说：「不行」', s: 3 }
+    { id: 9, dim: 'guard', who: 'cousin', quick: false, q: '表妹在电话里哭着说，她喜欢的男生和别人在一起了。你：', options: [
+      { t: '「这种事别找我」', s: 0 },
+      { t: '「别哭了，过两天就好了」', s: 1 },
+      { t: '听她讲完整件事，陪她骂了那个人一晚上', s: 2 },
+      { t: '第二天请了假，坐高铁去她学校门口', s: 3 }
     ]},
-    { dim: 'dream', q: '你的手机相册里，妹妹的照片大概占多少：', options: [
-      { t: '一张都没有', s: 0 },
-      { t: '几张', s: 1 },
-      { t: '一小半', s: 2 },
-      { t: '大半都是她，还专门建了相册', s: 3 }
+    { id: 10, dim: 'guard', who: 'cousin', quick: false, q: '家族聚会上，有个远房亲戚一直拿表妹的身材开玩笑。你：', options: [
+      { t: '跟着笑', s: 0 },
+      { t: '不吭声，假装没听见', s: 1 },
+      { t: '打断话题：「说点别的吧」', s: 2 },
+      { t: '当场冷脸：「她是我表妹，注意点」', s: 3 }
     ]},
-    { dim: 'tsun', q: '同学聚会上有人问「你有妹妹吗」。你：', options: [
-      { t: '「没有」（懒得提）', s: 0 },
-      { t: '「有啊」', s: 1 },
-      { t: '「有，特别烦」，然后讲了十分钟她的事', s: 2 },
-      { t: '直接掏手机：「来，给你们看，这是我妹」', s: 3 }
+    { id: 11, dim: 'guard', who: 'tang', quick: true, q: '堂妹高考前一个月，紧张得睡不着，在家族群里发消息。你：', options: [
+      { t: '不回复', s: 0 },
+      { t: '回一句「加油」', s: 1 },
+      { t: '私聊她，讲了自己当年是怎么熬过来的', s: 2 },
+      { t: '每天固定时间问她「今天复习到哪了」，陪她走完最后一个月', s: 3 }
     ]},
-    { dim: 'close', q: '一家人看电视，妹妹靠在你肩膀上睡着了。你：', options: [
-      { t: '嫌弃地把她推开', s: 0 },
-      { t: '保持不动，继续看', s: 1 },
-      { t: '调低音量，悄悄给她盖上毯子', s: 2 },
-      { t: '一动不敢动，连呼吸都放轻，直到她醒', s: 3 }
+    { id: 12, dim: 'guard', who: 'tang', quick: false, q: '堂妹第一次独自坐高铁来你这里，晚上十一点还没到。你：', options: [
+      { t: '发条消息「自己注意」', s: 0 },
+      { t: '打电话问到哪了', s: 1 },
+      { t: '提前查好车次，在出站口等她', s: 2 },
+      { t: '直接开车去下一站接她，怕她坐过站', s: 3 }
     ]},
-    { dim: 'guard', q: '妹妹被爸妈骂了，躲在房间里不出来。你：', options: [
-      { t: '不关我的事', s: 0 },
-      { t: '敲门说一句「别哭了」', s: 1 },
-      { t: '进去陪她坐着，听她吐槽', s: 2 },
-      { t: '先出去跟爸妈理论，再回来哄她', s: 3 }
+
+    /* ---------- own 独占指数 ---------- */
+    { id: 13, dim: 'own', who: 'sister', quick: true, q: '妹妹随口提到班里有个男生对她特别好。你：', options: [
+      { t: '「哦」，继续干自己的事', s: 0 },
+      { t: '「他谁啊」', s: 1 },
+      { t: '开始盘问细节，默默记下这个名字', s: 2 },
+      { t: '第二天提前去学校门口接她，顺便「看看」那个人', s: 3 }
     ]},
-    { dim: 'own', q: '妹妹穿了条新裙子准备出门。你：', options: [
+    { id: 14, dim: 'own', who: 'sister', quick: false, q: '妹妹穿了条新裙子准备出门。你：', options: [
       { t: '完全没注意', s: 0 },
       { t: '「挺好看的」', s: 1 },
       { t: '「是不是有点短了」', s: 2 },
       { t: '让她换一件，还给她披上外套', s: 3 }
     ]},
-    { dim: 'dream', q: '玩一款可以自由捏脸的游戏，你会捏一个：', options: [
-      { t: '和谁都不像的角色', s: 0 },
-      { t: '随便捏捏', s: 1 },
-      { t: '有点眼熟、说不清像谁的角色', s: 2 },
-      { t: '一看就是妹妹，连名字都一样', s: 3 }
+    { id: 15, dim: 'own', who: 'cousin', quick: true, q: '表妹在朋友圈发了一张和别的男生的合照，配文「最好的朋友」。你：', options: [
+      { t: '划过去，没感觉', s: 0 },
+      { t: '点个赞', s: 1 },
+      { t: '私聊问一句「这谁啊」', s: 2 },
+      { t: '直接评论：「介绍认识一下？」', s: 3 }
     ]},
-    { dim: 'tsun', q: '妹妹要去外地读书，行李已经打包好了。你：', options: [
-      { t: '「终于清静了」', s: 0 },
-      { t: '帮她把行李搬下楼', s: 1 },
-      { t: '送到车站，叮嘱了一大堆', s: 2 },
-      { t: '偷偷在她行李箱里塞了零食和信，回家路上没忍住', s: 3 }
+    { id: 16, dim: 'own', who: 'cousin', quick: false, q: '过年时，表妹一直缠着另一个表哥打牌，没怎么理你。你：', options: [
+      { t: '无所谓，正好清静', s: 0 },
+      { t: '偶尔凑过去看一眼', s: 1 },
+      { t: '找借口把她叫过来', s: 2 },
+      { t: '心里堵得慌，一晚上没怎么说话', s: 3 }
     ]},
-    { dim: 'close', q: '妹妹要和朋友们出去玩一整天。你：', options: [
-      { t: '「哦，去吧」', s: 0 },
-      { t: '「几点回来」', s: 1 },
-      { t: '「跟谁去？男的女的」', s: 2 },
-      { t: '一整天坐立不安，手机不离手', s: 3 }
+    { id: 17, dim: 'own', who: 'tang', quick: false, q: '堂妹在家族群里和另一个哥哥聊得火热，还刷了一堆表情包。你：', options: [
+      { t: '不参与', s: 0 },
+      { t: '偶尔回一句', s: 1 },
+      { t: '插进话题，把聊天抢过来', s: 2 },
+      { t: '私聊她：「你俩什么时候这么熟了」', s: 3 }
     ]},
-    { dim: 'guard', q: '妹妹想买一个很贵又没什么用的小玩意。你：', options: [
-      { t: '「不买，浪费钱」', s: 0 },
-      { t: '「你自己攒钱」', s: 1 },
-      { t: '「等我发工资」', s: 2 },
-      { t: '当场下单，还问她「要不要再来一个」', s: 3 }
+    { id: 18, dim: 'own', who: 'tang', quick: false, q: '堂妹朋友圈官宣恋爱，配了一张牵手照。你：', options: [
+      { t: '点个赞，祝福', s: 0 },
+      { t: '「挺好的」', s: 1 },
+      { t: '私聊她：「人怎么样？带出来看看」', s: 2 },
+      { t: '盯着那张照片看了很久，最后只回了一个「哦」', s: 3 }
     ]},
-    { dim: 'own', q: '晚上十点，妹妹还没回家。你：', options: [
-      { t: '该睡就睡', s: 0 },
-      { t: '发条消息问一句', s: 1 },
-      { t: '直接打电话催', s: 2 },
-      { t: '拿了外套出门去找', s: 3 }
-    ]},
-    { dim: 'dream', q: '妹妹用软软的声音喊你「哥哥」。你：', options: [
-      { t: '起一身鸡皮疙瘩', s: 0 },
+
+    /* ---------- dream 幻想指数 ---------- */
+    { id: 19, dim: 'dream', who: 'sister', quick: true, q: '看动漫或小说时，出现兄妹互相照顾的桥段。你：', options: [
+      { t: '直接快进，尴尬', s: 0 },
       { t: '没什么感觉', s: 1 },
-      { t: '有点开心', s: 2 },
-      { t: '心跳漏一拍，想让她再喊一声', s: 3 }
+      { t: '心里有点微妙的触动', s: 2 },
+      { t: '代入自己和妹妹，嘴角疯狂上扬', s: 3 }
     ]},
-    { dim: 'tsun', q: '让你用一句话形容你妹妹，你会说：', options: [
-      { t: '「麻烦」', s: 0 },
-      { t: '「家人」', s: 1 },
-      { t: '「挺可爱的家伙」', s: 2 },
-      { t: '「我这辈子最重要的人之一」', s: 3 }
+    { id: 20, dim: 'dream', who: 'sister', quick: false, q: '你的手机相册里，妹妹的照片大概占多少：', options: [
+      { t: '一张都没有', s: 0 },
+      { t: '几张', s: 1 },
+      { t: '一小半', s: 2 },
+      { t: '大半都是她，还专门建了相册', s: 3 }
+    ]},
+    { id: 21, dim: 'dream', who: 'cousin', quick: false, q: '好几年没见的表妹突然长高了，也会打扮了。你的第一反应：', options: [
+      { t: '没什么感觉', s: 0 },
+      { t: '「变化挺大」', s: 1 },
+      { t: '多看了两眼，心想「还挺好看」', s: 2 },
+      { t: '偷偷拍了张照片存下来', s: 3 }
+    ]},
+    { id: 22, dim: 'dream', who: 'cousin', quick: false, q: '表妹小时候总跟在你屁股后面喊「哥哥」。现在她上大学了，偶尔还会这么叫。你：', options: [
+      { t: '有点尴尬', s: 0 },
+      { t: '「都多大了还这么叫」', s: 1 },
+      { t: '嘴上嫌弃，心里有点高兴', s: 2 },
+      { t: '每次听到都会想起小时候，然后故意逗她再叫一声', s: 3 }
+    ]},
+    { id: 23, dim: 'dream', who: 'tang', quick: true, q: '堂妹在家族群里发了一张 cosplay 照片。你：', options: [
+      { t: '划过去', s: 0 },
+      { t: '点个赞', s: 1 },
+      { t: '存下来，觉得挺可爱', s: 2 },
+      { t: '放大看了好几遍，还设成了聊天背景', s: 3 }
+    ]},
+    { id: 24, dim: 'dream', who: 'tang', quick: false, q: '有人问你「你堂妹长得怎么样」。你：', options: [
+      { t: '「没注意」', s: 0 },
+      { t: '「普通」', s: 1 },
+      { t: '「挺好看的」', s: 2 },
+      { t: '「我们家基因好」，然后掏出手机', s: 3 }
+    ]},
+
+    /* ---------- tsun 傲娇指数 ---------- */
+    { id: 25, dim: 'tsun', who: 'sister', quick: true, q: '亲戚当着你的面夸妹妹「越长越漂亮了」。你嘴上说：', options: [
+      { t: '「她有什么好夸的」', s: 0 },
+      { t: '「还行吧」', s: 1 },
+      { t: '「那当然」', s: 2 },
+      { t: '「您眼光真好」，然后开始疯狂安利', s: 3 }
+    ]},
+    { id: 26, dim: 'tsun', who: 'sister', quick: false, q: '妹妹抱着你的胳膊说「哥你最好了」。你：', options: [
+      { t: '「少来这套，想要什么直说」', s: 0 },
+      { t: '「嗯」', s: 1 },
+      { t: '嘴上嫌弃，心里美滋滋', s: 2 },
+      { t: '「再说一遍」', s: 3 }
+    ]},
+    { id: 27, dim: 'tsun', who: 'cousin', quick: true, q: '表妹临走前塞给你一包她家乡的特产，说「哥，这个你拿着」。你：', options: [
+      { t: '「不用，拿回去」', s: 0 },
+      { t: '「哦，谢了」', s: 1 },
+      { t: '「你留着自己吃」，然后还是收下了', s: 2 },
+      { t: '转身又给她装了一箱你的零食：「路上吃」', s: 3 }
+    ]},
+    { id: 28, dim: 'tsun', who: 'cousin', quick: false, q: '亲戚开玩笑说「你表妹以后嫁人了，你可别哭」。你：', options: [
+      { t: '「关我什么事」', s: 0 },
+      { t: '「还早呢」', s: 1 },
+      { t: '「她嫁人我肯定到场」，嘴上这么说，心里有点堵', s: 2 },
+      { t: '「谁要娶她，先过我这关」', s: 3 }
+    ]},
+    { id: 29, dim: 'tsun', who: 'tang', quick: false, q: '堂妹弄丢了你借给她的耳机。你：', options: [
+      { t: '当场发火', s: 0 },
+      { t: '「下次注意」', s: 1 },
+      { t: '嘴上说「没事」，又下单买了一副', s: 2 },
+      { t: '「本来就是给你买的」，然后一个人心疼了一晚上', s: 3 }
+    ]},
+    { id: 30, dim: 'tsun', who: 'tang', quick: false, q: '家族群里长辈夸堂妹懂事，顺便说「你也学学人家」。你：', options: [
+      { t: '「她是她，我是我」', s: 0 },
+      { t: '不吭声', s: 1 },
+      { t: '「她确实挺好」，嘴上服软', s: 2 },
+      { t: '「那可不，我堂妹」，语气还挺骄傲', s: 3 }
     ]}
   ];
 
@@ -610,19 +673,35 @@
   const TOTAL_SCORE = 90;
   const CIRC = 2 * Math.PI * 52;
 
+  const MODES = {
+    quick: { key: 'quick', name: '快速测试', count: 10 },
+    full:  { key: 'full',  name: '完整测试', count: 30 }
+  };
+
+  const QUICK_QUESTIONS = QUESTIONS.filter(function (q) { return q.quick; });
+
+  const WHO_LABELS = { sister: '亲妹', cousin: '表妹', tang: '堂妹' };
+
   const state = {
+    mode: 'full',
     index: 0,
     answers: new Map(),
     options: [],
     result: null
   };
 
+  function activeList() {
+    return state.mode === 'quick' ? QUICK_QUESTIONS : QUESTIONS;
+  }
+
   const el = {
     screenIntro: document.getElementById('screenIntro'),
     screenQuiz: document.getElementById('screenQuiz'),
     screenResult: document.getElementById('screenResult'),
-    startBtn: document.getElementById('startBtn'),
+    modeBtns: Array.prototype.slice.call(document.querySelectorAll('.mode-card')),
     qIndex: document.getElementById('qIndex'),
+    qTotal: document.getElementById('qTotal'),
+    qWho: document.getElementById('qWho'),
     qRemain: document.getElementById('qRemain'),
     progressBar: document.getElementById('progressBar'),
     qCard: document.getElementById('qCard'),
@@ -634,6 +713,7 @@
     lvText: document.getElementById('lvText'),
     resultName: document.getElementById('resultName'),
     resultEn: document.getElementById('resultEn'),
+    resultMode: document.getElementById('resultMode'),
     resultTagline: document.getElementById('resultTagline'),
     ringFill: document.getElementById('ringFill'),
     scoreNum: document.getElementById('scoreNum'),
@@ -669,8 +749,8 @@
   }
 
   function initOptions() {
-    state.options = QUESTIONS.map(function (q, i) {
-      return seededShuffle(q.options, i + 1);
+    state.options = QUESTIONS.map(function (q) {
+      return seededShuffle(q.options, q.id);
     });
   }
 
@@ -718,15 +798,19 @@
      ============================================================ */
 
   function renderQuestion() {
+    const list = activeList();
     const i = state.index;
-    const q = QUESTIONS[i];
-    const opts = state.options[i];
-    const picked = state.answers.get(i);
+    const q = list[i];
+    const opts = state.options[q.id - 1];
+    const picked = state.answers.get(q.id);
 
     el.qIndex.textContent = pad2(i + 1);
-    el.qRemain.textContent = '剩余 ' + Math.max(0, QUESTIONS.length - i - 1) + ' 题';
+    el.qTotal.textContent = String(list.length);
+    el.qWho.textContent = WHO_LABELS[q.who] || '妹妹';
+    el.qWho.setAttribute('data-who', q.who || 'sister');
+    el.qRemain.textContent = '剩余 ' + Math.max(0, list.length - i - 1) + ' 题';
     el.qTitle.textContent = q.q;
-    el.progressBar.style.width = (state.answers.size / QUESTIONS.length * 100) + '%';
+    el.progressBar.style.width = (state.answers.size / list.length * 100) + '%';
 
     el.options.innerHTML = '';
     const letters = ['A', 'B', 'C', 'D'];
@@ -747,7 +831,7 @@
 
     el.prevBtn.disabled = i === 0;
     el.nextBtn.disabled = picked === undefined;
-    el.nextBtn.textContent = i === QUESTIONS.length - 1 ? '查看结果 ✨' : '下一题 →';
+    el.nextBtn.textContent = i === list.length - 1 ? '查看结果 ✨' : '下一题 →';
 
     el.qCard.classList.remove('swap');
     void el.qCard.offsetWidth;
@@ -755,17 +839,19 @@
   }
 
   function selectOption(oi) {
-    state.answers.set(state.index, oi);
+    const q = activeList()[state.index];
+    state.answers.set(q.id, oi);
     Array.prototype.forEach.call(el.options.children, function (btn) {
       btn.classList.toggle('selected', Number(btn.dataset.oi) === oi);
     });
     el.nextBtn.disabled = false;
-    el.progressBar.style.width = (state.answers.size / QUESTIONS.length * 100) + '%';
+    el.progressBar.style.width = (state.answers.size / activeList().length * 100) + '%';
   }
 
   function nextQuestion() {
-    if (state.answers.get(state.index) === undefined) return;
-    if (state.index < QUESTIONS.length - 1) {
+    const list = activeList();
+    if (state.answers.get(list[state.index].id) === undefined) return;
+    if (state.index < list.length - 1) {
       state.index += 1;
       renderQuestion();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -781,7 +867,8 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function startQuiz() {
+  function startQuiz(mode) {
+    state.mode = MODES[mode] ? mode : 'full';
     state.index = 0;
     state.answers.clear();
     state.result = null;
@@ -794,23 +881,36 @@
      ============================================================ */
 
   function computeResult() {
-    let total = 0;
+    const list = activeList();
+    let raw = 0;
     const dims = {};
     DIMENSIONS.forEach(function (d) { dims[d.key] = 0; });
 
-    QUESTIONS.forEach(function (q, i) {
-      const oi = state.answers.get(i);
-      const opt = state.options[i][oi];
+    list.forEach(function (q) {
+      const oi = state.answers.get(q.id);
+      const opt = state.options[q.id - 1][oi];
       if (!opt) return;
-      total += opt.s;
+      raw += opt.s;
       dims[q.dim] += opt.s;
+    });
+
+    // 两种模式题量不同，统一换算到 90 分制（完整模式即原始分）
+    const maxRaw = list.length * 3;
+    const total = Math.round(raw / maxRaw * TOTAL_SCORE);
+
+    // 维度同样换算到 18 分制，方便跨模式比较
+    const dims18 = {};
+    DIMENSIONS.forEach(function (d) {
+      const cnt = list.filter(function (q) { return q.dim === d.key; }).length;
+      const dimMax = cnt * 3;
+      dims18[d.key] = dimMax ? Math.round(dims[d.key] / dimMax * 18) : 0;
     });
 
     let level = LEVELS[0];
     for (let i = 0; i < LEVELS.length; i++) {
       if (total >= LEVELS[i].min && total <= LEVELS[i].max) { level = LEVELS[i]; break; }
     }
-    return { total: total, dims: dims, level: level };
+    return { total: total, dims: dims18, level: level, mode: MODES[state.mode] };
   }
 
   function animateNumber(node, to) {
@@ -834,6 +934,7 @@
     el.lvText.textContent = 'LEVEL ' + pad2(level.lv);
     el.resultName.textContent = level.name;
     el.resultEn.textContent = level.en;
+    el.resultMode.textContent = r.mode.name + ' · ' + r.mode.count + ' 题';
     el.resultTagline.textContent = level.tagline;
     el.analysis.textContent = level.desc;
     el.advice.textContent = level.advice;
@@ -920,6 +1021,7 @@
     const r = state.result;
     const text = [
       '【妹控程度测试】',
+      r.mode.name + '（' + r.mode.count + ' 题）',
       '得分：' + r.total + ' / ' + TOTAL_SCORE,
       '等级：Lv.' + r.level.lv + '「' + r.level.name + '」',
       r.level.tagline,
@@ -954,10 +1056,16 @@
      事件绑定
      ============================================================ */
 
-  el.startBtn.addEventListener('click', startQuiz);
+  el.modeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      startQuiz(btn.dataset.mode);
+    });
+  });
   el.nextBtn.addEventListener('click', nextQuestion);
   el.prevBtn.addEventListener('click', prevQuestion);
-  el.retryBtn.addEventListener('click', startQuiz);
+  el.retryBtn.addEventListener('click', function () {
+    showScreen('Intro');
+  });
   el.copyBtn.addEventListener('click', copyResult);
 
   document.addEventListener('keydown', function (e) {
@@ -998,12 +1106,13 @@
       const target = Math.round((level.min + level.max) / 2);
       const base = Math.floor(target / QUESTIONS.length);
       const rem = target % QUESTIONS.length;
+      state.mode = 'full';
       state.answers.clear();
       QUESTIONS.forEach(function (q, i) {
         const want = base + (i < rem ? 1 : 0);
-        let oi = state.options[i].findIndex(function (o) { return o.s === want; });
+        let oi = state.options[q.id - 1].findIndex(function (o) { return o.s === want; });
         if (oi < 0) oi = 0;
-        state.answers.set(i, oi);
+        state.answers.set(q.id, oi);
       });
       finish();
     }
