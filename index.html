@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0812">
+<meta name="description" content="30 道题测出你的妹控程度，五个等级，从「妹妹快点去死吧」到「妹妹和我结婚吧」。">
+<title>妹控程度测试 · 30 题测出你的妹控等级</title>
+<style>
+  :root{
+    --bg:#0d0812;
+    --text:#f4eef6;
+    --muted:#a99bb2;
+    --pink:#ff6fa5;
+    --purple:#a78bfa;
+    --line:rgba(255,255,255,.09);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100vh;
+    color:var(--text);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(900px 620px at 12% -12%, rgba(255,111,165,.17), transparent 62%),
+      radial-gradient(820px 620px at 92% 6%, rgba(167,139,250,.15), transparent 62%),
+      radial-gradient(760px 700px at 50% 112%, rgba(255,209,102,.055), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(255,111,165,.32)}
+
+  /* ---------- 背景花瓣 ---------- */
+  .bg-deco{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .petal{
+    position:absolute;top:-10vh;display:block;
+    border-radius:62% 38% 55% 45% / 48% 62% 38% 52%;
+    animation:fall linear infinite;
+    will-change:transform;
+  }
+  @keyframes fall{
+    0%{transform:translate3d(0,-12vh,0) rotate(0deg)}
+    100%{transform:translate3d(7vw,112vh,0) rotate(600deg)}
+  }
+
+  .app{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:26px 20px 56px}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 30px}
+  .brand{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;letter-spacing:.07em;color:#e6d9ee}
+  .brand-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#ff6fa5,#a78bfa);box-shadow:0 0 14px rgba(255,111,165,.85)}
+  .topbar-note{font-size:9.5px;letter-spacing:.24em;color:#6f6379;font-weight:700}
+
+  .screen{display:none}
+  .screen.active{display:block;animation:screenIn .45s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* ---------- 首页 ---------- */
+  .intro{text-align:center;padding:7vh 0 4vh}
+  .kicker{
+    display:inline-block;font-size:10px;letter-spacing:.34em;color:#cba8e0;
+    border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.035);
+    padding:9px 16px;border-radius:999px;margin-bottom:28px;font-weight:600;
+  }
+  .intro-title{
+    font-size:clamp(42px,9.4vw,70px);line-height:1.06;margin:0 0 22px;
+    font-weight:900;letter-spacing:-.025em;
+  }
+  .grad{
+    background:linear-gradient(100deg,#fff 4%,#ffb3cd 42%,#c4b5fd 88%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .intro-sub{color:var(--muted);font-size:15px;line-height:1.95;margin:0 auto 28px;max-width:440px}
+  .intro-meta{display:flex;align-items:center;justify-content:center;gap:13px;font-size:11.5px;color:#8d7f98;letter-spacing:.05em;margin-bottom:36px}
+  .intro-meta i{width:3px;height:3px;border-radius:50%;background:#5b4e66;display:block}
+  .intro-tip{margin:28px auto 0;font-size:11.5px;line-height:2;color:#6f6279;max-width:380px}
+
+  /* ---------- 按钮 ---------- */
+  .btn{
+    appearance:none;border:1px solid transparent;cursor:pointer;font-family:inherit;
+    font-size:14px;font-weight:600;padding:13px 24px;border-radius:13px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .16s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease,opacity .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{transform:scale(.975)}
+  .btn.primary{
+    background:linear-gradient(100deg,#ff6fa5,#b388ff);color:#1b0d18;
+    box-shadow:0 14px 34px -14px rgba(255,111,165,.8);
+  }
+  .btn.primary:hover{box-shadow:0 18px 42px -12px rgba(255,111,165,.95);transform:translateY(-1px)}
+  .btn.primary:disabled{opacity:.3;cursor:not-allowed;box-shadow:none;transform:none}
+  .btn.ghost{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.1);color:#c7bad0}
+  .btn.ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+  .btn.ghost:disabled{opacity:.28;cursor:not-allowed}
+  .btn.big{padding:17px 46px;font-size:16px;border-radius:16px}
+
+  /* ---------- 答题页 ---------- */
+  .quiz-head{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;letter-spacing:.18em;color:#8d7f98;font-weight:700;margin-bottom:13px}
+  .quiz-step b{color:#ff9cc1;font-size:13px;letter-spacing:.06em}
+  .quiz-remain{letter-spacing:.1em}
+  .progress{height:4px;background:rgba(255,255,255,.07);border-radius:999px;overflow:hidden;margin-bottom:28px}
+  .progress-bar{
+    height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#ff6fa5,#b388ff);
+    box-shadow:0 0 14px rgba(255,111,165,.65);
+    transition:width .45s cubic-bezier(.2,.8,.2,1);
+  }
+  .panel{
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.022));
+    border:1px solid var(--line);border-radius:22px;
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  }
+  .q-card{padding:32px 30px 28px}
+  .q-card.swap{animation:swapIn .35s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes swapIn{from{opacity:0;transform:translateY(10px) scale(.996)}to{opacity:1;transform:none}}
+  .q-title{font-size:clamp(19px,2.7vw,23px);line-height:1.62;margin:0 0 25px;font-weight:700;letter-spacing:.01em}
+  .options{display:grid;gap:11px}
+  .opt{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.09);
+    background:rgba(255,255,255,.025);color:#e9e0ef;
+    font-family:inherit;font-size:14.5px;line-height:1.55;cursor:pointer;
+    transition:transform .16s ease,border-color .2s ease,background .2s ease,box-shadow .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .opt:hover{border-color:rgba(255,111,165,.45);background:rgba(255,111,165,.06);transform:translateY(-1px)}
+  .opt-key{
+    flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+    font-size:11.5px;font-weight:700;background:rgba(255,255,255,.07);color:#a99bb2;
+    transition:background .2s ease,color .2s ease;
+  }
+  .opt-text{flex:1}
+  .opt.selected{
+    border-color:rgba(255,111,165,.85);
+    background:linear-gradient(90deg,rgba(255,111,165,.16),rgba(167,139,250,.1));
+    box-shadow:0 0 0 1px rgba(255,111,165,.3) inset,0 16px 34px -22px rgba(255,111,165,.9);
+  }
+  .opt.selected .opt-key{background:linear-gradient(135deg,#ff6fa5,#b388ff);color:#210f1b}
+  .quiz-foot{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+  .quiz-foot .btn{min-width:118px}
+
+  /* ---------- 结果页 ---------- */
+  .result{animation:resultIn .6s cubic-bezier(.2,.8,.2,1) both}
+  .result.in{animation:resultIn .6s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes resultIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .result-hero{text-align:center;padding:8px 0 30px}
+  .lv-badge{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.045);
+    font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--lv,#ff4f8b);
+  }
+  .lv-dot{width:6px;height:6px;border-radius:50%;background:var(--lv,#ff4f8b);box-shadow:0 0 10px var(--lv,#ff4f8b)}
+  .result-name{
+    font-size:clamp(28px,6.2vw,46px);font-weight:900;margin:16px 0 8px;line-height:1.24;letter-spacing:-.012em;
+    background:linear-gradient(100deg,#fff 14%,var(--lv,#ff4f8b));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .result-en{font-size:9.5px;letter-spacing:.3em;color:#7d6f88;font-weight:700;margin-bottom:16px}
+  .result-tagline{color:var(--muted);font-size:14px;margin:0 auto;max-width:430px;line-height:1.8}
+
+  .score-band{display:flex;align-items:center;gap:28px;padding:24px 28px;margin-bottom:16px}
+  .ring-wrap{position:relative;width:128px;height:128px;flex:0 0 auto}
+  .ring{width:100%;height:100%;display:block}
+  .ring-track{fill:none;stroke:rgba(255,255,255,.07);stroke-width:9}
+  .ring-fill{
+    fill:none;stroke:var(--lv,#ff4f8b);stroke-width:9;stroke-linecap:round;
+    transform:rotate(-90deg);transform-origin:60px 60px;
+    filter:drop-shadow(0 0 7px rgba(255,255,255,.18));
+  }
+  .ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+  .ring-text b{font-size:35px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .ring-text span{font-size:10.5px;color:#8d7f98;letter-spacing:.1em;font-weight:600}
+  .score-title{font-size:10.5px;letter-spacing:.22em;color:#8d7f98;font-weight:700;margin-bottom:9px}
+  .score-desc{font-size:15px;font-weight:600;line-height:1.65;margin-bottom:10px;color:#f0e6f5}
+  .score-next{font-size:12px;color:#9a8ca5;line-height:1.7}
+
+  .block{padding:23px 25px;margin-bottom:16px}
+  .block-title{font-size:11.5px;letter-spacing:.15em;color:#9a8ca5;font-weight:700;margin:0 0 19px}
+
+  .dims{display:grid;gap:16px}
+  .dim-row{display:grid;grid-template-columns:76px 1fr 50px;align-items:center;gap:13px}
+  .dim-name{font-size:12.5px;color:#cbbfd4;font-weight:600}
+  .dim-track{height:7px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+  .dim-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#a78bfa,var(--lv,#ff4f8b));transition:width .95s cubic-bezier(.2,.8,.2,1)}
+  .dim-val{font-size:11px;color:#8d7f98;text-align:right;font-variant-numeric:tabular-nums}
+
+  .analysis{font-size:14px;line-height:2;color:#bdb0c8;margin:0 0 19px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{
+    font-size:11.5px;padding:6px 12px;border-radius:999px;
+    background:rgba(255,111,165,.09);border:1px solid rgba(255,111,165,.28);color:#ffc2d8;
+  }
+
+  .ladder{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .ladder-item{
+    display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:13px;
+    padding:11px 13px;border-radius:11px;border:1px solid transparent;
+    font-size:12.5px;color:#9a8ca5;transition:background .2s ease,border-color .2s ease;
+  }
+  .ladder-item.current{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.13);color:#f2e8f7}
+  .ladder-lv{font-size:10px;letter-spacing:.08em;font-weight:700;color:#736680}
+  .ladder-item.current .ladder-lv{color:var(--lv,#ff4f8b)}
+  .ladder-name{font-weight:600;line-height:1.45}
+  .ladder-range{font-size:10px;color:#6f6379;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .advice-block{background:linear-gradient(160deg,rgba(255,111,165,.09),rgba(167,139,250,.05));border-color:rgba(255,111,165,.22)}
+  .advice{font-size:14px;line-height:2;color:#d9cbdf;margin:0}
+
+  .result-actions{display:flex;gap:12px;margin-top:24px}
+  .result-actions .btn{flex:1}
+
+  .foot{text-align:center;font-size:10.5px;color:#5f5369;letter-spacing:.04em;margin-top:36px;line-height:1.9}
+
+  .toast{
+    position:fixed;left:50%;bottom:30px;z-index:20;
+    transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;
+    background:rgba(28,18,36,.92);border:1px solid rgba(255,255,255,.14);
+    color:#f0e6f5;font-size:12.5px;padding:11px 20px;border-radius:999px;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    transition:opacity .25s ease,transform .25s ease;
+    box-shadow:0 12px 30px -12px rgba(0,0,0,.8);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:560px){
+    .app{padding:18px 16px 48px}
+    .topbar{padding-bottom:22px}
+    .q-card{padding:25px 20px}
+    .opt{font-size:14px;padding:13px 14px;gap:12px}
+    .score-band{flex-direction:column;text-align:center;gap:18px;padding:24px 20px}
+    .score-info{display:flex;flex-direction:column;align-items:center}
+    .result-actions{flex-direction:column}
+    .dim-row{grid-template-columns:64px 1fr 44px;gap:9px}
+    .block{padding:20px 18px}
+    .quiz-foot .btn{min-width:0;flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="bg-deco" id="bgDeco" aria-hidden="true"></div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span><span>妹控程度测试</span></div>
+    <div class="topbar-note">SISTER COMPLEX TEST</div>
+  </header>
+
+  <main>
+    <!-- 首页 -->
+    <section class="screen active" id="screenIntro">
+      <div class="intro">
+        <div class="kicker">SISTER COMPLEX TEST</div>
+        <h1 class="intro-title"><span class="grad">妹控</span>程度测试</h1>
+        <p class="intro-sub">30 道题，测测你对你妹妹的真实态度。<br>凭第一直觉作答，没有标准答案。</p>
+        <div class="intro-meta">
+          <span>30 道题</span><i></i><span>约 3 分钟</span><i></i><span>5 个等级</span>
+        </div>
+        <button class="btn primary big" id="startBtn" type="button">开始测试 →</button>
+        <p class="intro-tip">没有妹妹？也可以代入想象作答。<br>本测试仅供娱乐，请勿当真。</p>
+      </div>
+    </section>
+
+    <!-- 答题 -->
+    <section class="screen" id="screenQuiz">
+      <div class="quiz-head">
+        <span class="quiz-step">QUESTION <b id="qIndex">01</b> / 30</span>
+        <span class="quiz-remain" id="qRemain">剩余 29 题</span>
+      </div>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div class="panel q-card" id="qCard">
+        <h2 class="q-title" id="qTitle"></h2>
+        <div class="options" id="options"></div>
+      </div>
+
+      <div class="quiz-foot">
+        <button class="btn ghost" id="prevBtn" type="button">← 上一题</button>
+        <button class="btn primary" id="nextBtn" type="button" disabled>下一题 →</button>
+      </div>
+    </section>
+
+    <!-- 结果 -->
+    <section class="screen" id="screenResult">
+      <div class="result" id="resultRoot">
+        <div class="result-hero">
+          <div class="lv-badge"><span class="lv-dot"></span><span id="lvText">LEVEL 05</span></div>
+          <h1 class="result-name" id="resultName"></h1>
+          <div class="result-en" id="resultEn"></div>
+          <p class="result-tagline" id="resultTagline"></p>
+        </div>
+
+        <div class="panel score-band">
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="ring-text">
+              <b id="scoreNum">0</b>
+              <span>/ 90</span>
+            </div>
+          </div>
+          <div class="score-info">
+            <div class="score-title">妹控指数</div>
+            <div class="score-desc" id="scoreDesc"></div>
+            <div class="score-next" id="scoreNext"></div>
+          </div>
+        </div>
+
+        <div class="panel block">
+          <h3 class="block-title">维度解析</h3>
+          <div class="dims" id="dims"></div>
+        </div>
+
+        <div class="panel block">
+          <h3 class="block-title">性格侧写</h3>
+          <p class="analysis" id="analysis"></p>
+          <div class="tags" id="tags"></div>
+        </div>
+
+        <div class="panel block">
+          <h3 class="block-title">五个等级</h3>
+          <ul class="ladder" id="ladder"></ul>
+        </div>
+
+        <div class="panel block advice-block">
+          <h3 class="block-title">给你的建议</h3>
+          <p class="advice" id="advice"></p>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn primary" id="copyBtn" type="button">复制结果</button>
+          <button class="btn ghost" id="retryBtn" type="button">重新测试</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">仅供娱乐 · 请勿当真<br>本测试不构成任何心理学或医学诊断</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     题库
+     每题 4 个选项，分值 0 / 1 / 2 / 3
+     5 个维度 × 6 题 = 30 题，每题满分 3，总分 90
+     ============================================================ */
+
+  const DIMENSIONS = [
+    { key: 'close', name: '亲密指数' },
+    { key: 'guard', name: '守护指数' },
+    { key: 'own',   name: '独占指数' },
+    { key: 'dream', name: '幻想指数' },
+    { key: 'tsun',  name: '傲娇指数' }
+  ];
+
+  const LEVELS = [
+    {
+      lv: 1, min: 0, max: 17, color: '#8fa4bb',
+      name: '妹妹快点去死吧',
+      en: 'LEVEL 01 · COLD AS ICE',
+      tagline: '你和「妹控」这两个字，基本绝缘。',
+      note: '在她的世界地图上，你大概只算一个路过的 NPC。',
+      desc: '在你眼里，妹妹大概和客厅那盆绿萝差不多——存在，但不太值得多看一眼。你不太关心她今天过得怎么样，也不打算知道。这份问卷已经把你的态度交代得很清楚了。',
+      tags: ['零雷达', '冰山体质', '妹妹？谁？'],
+      advice: '多和她说说话吧。她可能也没你想的那么烦——当然，也可能真的很烦。'
+    },
+    {
+      lv: 2, min: 18, max: 35, color: '#9fa88f',
+      name: '妹妹这种生物真烦人',
+      en: 'LEVEL 02 · ANNOYING SPECIES',
+      tagline: '嫌她吵，嫌她烦，但好像也不是完全不在乎。',
+      note: '嫌弃归嫌弃，护短的时候倒是很诚实。',
+      desc: '你会嫌她占地方、嫌她吵、嫌她什么都要管。可要是外人真欺负到她头上，你心里那点不爽是藏不住的。你嘴上说着烦，行动上倒也没真的把她推远。',
+      tags: ['口是心非', '轻度洁癖', '护短但不承认'],
+      advice: '试着帮她做一件小事，比如顺手带杯奶茶。别说是你买的。'
+    },
+    {
+      lv: 3, min: 36, max: 53, color: '#c9b458',
+      name: '妹妹...好耳熟但不认识...',
+      en: 'LEVEL 03 · STRANGER UNDER THE ROOF',
+      tagline: '住在同一个屋檐下的陌生人。',
+      note: '同住一个屋檐下，却像两个不同频道的电台。',
+      desc: '你们像合租的室友——知道彼此存在，却不太清楚对方最近在追什么番、听什么歌。偶尔一起吃饭，气氛还行；真要聊天，又不知道从哪句开始。',
+      tags: ['佛系相处', '路人视角', '需要再熟一点'],
+      advice: '问问她最近在听什么歌、追什么番。故事往往就是从这种废话开始的。'
+    },
+    {
+      lv: 4, min: 54, max: 71, color: '#ff8fb1',
+      name: '妹妹这种生物好可爱',
+      en: 'LEVEL 04 · SHE IS KINDA CUTE',
+      tagline: '你已经站在妹控的门口了。',
+      note: '你已经能记住她随口提过的每一件小事。',
+      desc: '你开始认真对待「妹妹」这件事：会想逗她笑，会记得她不吃香菜，会在她晚归时多看两眼时间。你嘴上可能还不承认，但行动已经把你出卖了。',
+      tags: ['细节控', '温柔守则', '护妹狂魔（预备）'],
+      advice: '保持这份温柔就好。别越界，也别吝啬表达——她大概很吃这套。'
+    },
+    {
+      lv: 5, min: 72, max: 90, color: '#ff4f8b',
+      name: '妹妹和我结婚吧！',
+      en: 'LEVEL 05 · MARRY ME, FINAL LEVEL',
+      tagline: '检测到高强度妹控反应。',
+      note: '再加一分，你大概就要去买戒指了。',
+      desc: '你的世界里有很大一块是留给妹妹的，而且你不觉得这有什么问题。她的一句话能决定你一整天的心情，她的照片占满了你的相册。建议先深呼吸，再想想现实世界的法律与伦理——开玩笑的，大概。',
+      tags: ['妹控天花板', '危险发言', '无可救药', '恋爱脑（指定对象）'],
+      advice: '把这份热情用在「好好照顾她」上，而不是求婚上。'
+    }
+  ];
+
+  const QUESTIONS = [
+    { dim: 'close', q: '早上妹妹路过你房间，喊了一声「哥，我出门了」。你：', options: [
+      { t: '眼皮都没抬，继续睡', s: 0 },
+      { t: '敷衍地「嗯」一声', s: 1 },
+      { t: '爬起来问一句「早饭吃了吗」', s: 2 },
+      { t: '立刻清醒，冲到门口「路上小心，放学我来接你」', s: 3 }
+    ]},
+    { dim: 'guard', q: '妹妹在学校被同学欺负，哭着回到家。你：', options: [
+      { t: '「自己解决，别烦我」', s: 0 },
+      { t: '「跟老师说了吗」', s: 1 },
+      { t: '「谁干的？名字告诉我」', s: 2 },
+      { t: '抓起外套就要去学校找人', s: 3 }
+    ]},
+    { dim: 'own', q: '妹妹随口提到班里有个男生对她特别好。你：', options: [
+      { t: '「哦」，继续干自己的事', s: 0 },
+      { t: '「他谁啊」', s: 1 },
+      { t: '开始盘问细节，默默记下这个名字', s: 2 },
+      { t: '第二天提前去学校门口接她，顺便「看看」那个人', s: 3 }
+    ]},
+    { dim: 'dream', q: '看动漫或小说时，出现兄妹互相照顾的桥段。你：', options: [
+      { t: '直接快进，尴尬', s: 0 },
+      { t: '没什么感觉', s: 1 },
+      { t: '心里有点微妙的触动', s: 2 },
+      { t: '代入自己和妹妹，嘴角疯狂上扬', s: 3 }
+    ]},
+    { dim: 'tsun', q: '亲戚当着你的面夸你妹妹「越长越漂亮了」。你嘴上说：', options: [
+      { t: '「她有什么好夸的」', s: 0 },
+      { t: '「还行吧」', s: 1 },
+      { t: '「那当然」', s: 2 },
+      { t: '「您眼光真好」，然后开始疯狂安利', s: 3 }
+    ]},
+    { dim: 'close', q: '周末，你和妹妹在客厅同处两小时。你：', options: [
+      { t: '各干各的，一句话都没有', s: 0 },
+      { t: '偶尔搭两句话', s: 1 },
+      { t: '找借口凑过去看她手机', s: 2 },
+      { t: '全程找话题，她走到哪你跟到哪', s: 3 }
+    ]},
+    { dim: 'guard', q: '妹妹考试成绩一塌糊涂，垂头丧气地回家。你：', options: [
+      { t: '「活该，谁让你不复习」', s: 0 },
+      { t: '「下次努力吧」', s: 1 },
+      { t: '坐下来帮她分析错题，讲了一晚上', s: 2 },
+      { t: '先带她吃好吃的，绝口不提成绩', s: 3 }
+    ]},
+    { dim: 'own', q: '你发现妹妹的手机壁纸是她和闺蜜的合照。你：', options: [
+      { t: '无所谓', s: 0 },
+      { t: '「还行」', s: 1 },
+      { t: '「怎么不跟我拍一张」', s: 2 },
+      { t: '偷偷把壁纸换成了你们的合照', s: 3 }
+    ]},
+    { dim: 'dream', q: '深夜路过妹妹房间，发现门没关严。你：', options: [
+      { t: '顺手把门带上', s: 0 },
+      { t: '看一眼确认她没事', s: 1 },
+      { t: '在门口站了一会儿', s: 2 },
+      { t: '轻手轻脚进去，帮她掖好被子', s: 3 }
+    ]},
+    { dim: 'tsun', q: '妹妹不小心弄坏了你珍藏的手办或游戏存档。你：', options: [
+      { t: '当场爆炸，冷战三天', s: 0 },
+      { t: '骂她一顿', s: 1 },
+      { t: '心疼得要死，嘴上说「没事」', s: 2 },
+      { t: '「没事没事，本来就打算换了」，然后一个人在房间心疼', s: 3 }
+    ]},
+    { dim: 'close', q: '妹妹发来微信「在吗」。你：', options: [
+      { t: '隔两小时回一个「？」', s: 0 },
+      { t: '正常回「怎么了」', s: 1 },
+      { t: '秒回，还追问一堆', s: 2 },
+      { t: '秒回加打电话：「出什么事了」', s: 3 }
+    ]},
+    { dim: 'guard', q: '妹妹说想学骑自行车。你：', options: [
+      { t: '「摔了别找我」', s: 0 },
+      { t: '「注意安全」', s: 1 },
+      { t: '全程扶着后座跟着跑', s: 2 },
+      { t: '提前买好护具、清空小区空地、规划好教学路线', s: 3 }
+    ]},
+    { dim: 'own', q: '妹妹和别人聊得热火朝天，完全没注意你。你：', options: [
+      { t: '玩自己的，无所谓', s: 0 },
+      { t: '偶尔插一句嘴', s: 1 },
+      { t: '「你们在聊什么」，凑过去', s: 2 },
+      { t: '心里不是滋味，找个借口把她叫走', s: 3 }
+    ]},
+    { dim: 'dream', q: '有人问你「你妹妹好看吗」。你：', options: [
+      { t: '「就那样吧」', s: 0 },
+      { t: '「还行」', s: 1 },
+      { t: '「挺可爱的」', s: 2 },
+      { t: '「我妹妹天下第一可爱」', s: 3 }
+    ]},
+    { dim: 'tsun', q: '妹妹抱着你的胳膊说「哥你最好了」。你：', options: [
+      { t: '「少来这套，想要什么直说」', s: 0 },
+      { t: '「嗯」', s: 1 },
+      { t: '嘴上嫌弃，心里美滋滋', s: 2 },
+      { t: '「再说一遍」', s: 3 }
+    ]},
+    { dim: 'close', q: '妹妹在厨房给自己煮泡面。你：', options: [
+      { t: '路过，看都不看', s: 0 },
+      { t: '顺口说一句「多煮一份」', s: 1 },
+      { t: '站旁边看她煮，顺便递个碗', s: 2 },
+      { t: '抢过来自己做，「你去坐着等吃」', s: 3 }
+    ]},
+    { dim: 'guard', q: '妹妹生病了，躺在床上没精神。你：', options: [
+      { t: '让她多喝热水', s: 0 },
+      { t: '帮她买药', s: 1 },
+      { t: '煮粥、量体温、盯着她吃药，全套', s: 2 },
+      { t: '请假在家守着，一小时摸一次额头', s: 3 }
+    ]},
+    { dim: 'own', q: '妹妹说以后想交男朋友。你：', options: [
+      { t: '「随便你」', s: 0 },
+      { t: '「大学再说吧」', s: 1 },
+      { t: '半开玩笑：「得过我这关」', s: 2 },
+      { t: '认真地盯着她说：「不行」', s: 3 }
+    ]},
+    { dim: 'dream', q: '你的手机相册里，妹妹的照片大概占多少：', options: [
+      { t: '一张都没有', s: 0 },
+      { t: '几张', s: 1 },
+      { t: '一小半', s: 2 },
+      { t: '大半都是她，还专门建了相册', s: 3 }
+    ]},
+    { dim: 'tsun', q: '同学聚会上有人问「你有妹妹吗」。你：', options: [
+      { t: '「没有」（懒得提）', s: 0 },
+      { t: '「有啊」', s: 1 },
+      { t: '「有，特别烦」，然后讲了十分钟她的事', s: 2 },
+      { t: '直接掏手机：「来，给你们看，这是我妹」', s: 3 }
+    ]},
+    { dim: 'close', q: '一家人看电视，妹妹靠在你肩膀上睡着了。你：', options: [
+      { t: '嫌弃地把她推开', s: 0 },
+      { t: '保持不动，继续看', s: 1 },
+      { t: '调低音量，悄悄给她盖上毯子', s: 2 },
+      { t: '一动不敢动，连呼吸都放轻，直到她醒', s: 3 }
+    ]},
+    { dim: 'guard', q: '妹妹被爸妈骂了，躲在房间里不出来。你：', options: [
+      { t: '不关我的事', s: 0 },
+      { t: '敲门说一句「别哭了」', s: 1 },
+      { t: '进去陪她坐着，听她吐槽', s: 2 },
+      { t: '先出去跟爸妈理论，再回来哄她', s: 3 }
+    ]},
+    { dim: 'own', q: '妹妹穿了条新裙子准备出门。你：', options: [
+      { t: '完全没注意', s: 0 },
+      { t: '「挺好看的」', s: 1 },
+      { t: '「是不是有点短了」', s: 2 },
+      { t: '让她换一件，还给她披上外套', s: 3 }
+    ]},
+    { dim: 'dream', q: '玩一款可以自由捏脸的游戏，你会捏一个：', options: [
+      { t: '和谁都不像的角色', s: 0 },
+      { t: '随便捏捏', s: 1 },
+      { t: '有点眼熟、说不清像谁的角色', s: 2 },
+      { t: '一看就是妹妹，连名字都一样', s: 3 }
+    ]},
+    { dim: 'tsun', q: '妹妹要去外地读书，行李已经打包好了。你：', options: [
+      { t: '「终于清静了」', s: 0 },
+      { t: '帮她把行李搬下楼', s: 1 },
+      { t: '送到车站，叮嘱了一大堆', s: 2 },
+      { t: '偷偷在她行李箱里塞了零食和信，回家路上没忍住', s: 3 }
+    ]},
+    { dim: 'close', q: '妹妹要和朋友们出去玩一整天。你：', options: [
+      { t: '「哦，去吧」', s: 0 },
+      { t: '「几点回来」', s: 1 },
+      { t: '「跟谁去？男的女的」', s: 2 },
+      { t: '一整天坐立不安，手机不离手', s: 3 }
+    ]},
+    { dim: 'guard', q: '妹妹想买一个很贵又没什么用的小玩意。你：', options: [
+      { t: '「不买，浪费钱」', s: 0 },
+      { t: '「你自己攒钱」', s: 1 },
+      { t: '「等我发工资」', s: 2 },
+      { t: '当场下单，还问她「要不要再来一个」', s: 3 }
+    ]},
+    { dim: 'own', q: '晚上十点，妹妹还没回家。你：', options: [
+      { t: '该睡就睡', s: 0 },
+      { t: '发条消息问一句', s: 1 },
+      { t: '直接打电话催', s: 2 },
+      { t: '拿了外套出门去找', s: 3 }
+    ]},
+    { dim: 'dream', q: '妹妹用软软的声音喊你「哥哥」。你：', options: [
+      { t: '起一身鸡皮疙瘩', s: 0 },
+      { t: '没什么感觉', s: 1 },
+      { t: '有点开心', s: 2 },
+      { t: '心跳漏一拍，想让她再喊一声', s: 3 }
+    ]},
+    { dim: 'tsun', q: '让你用一句话形容你妹妹，你会说：', options: [
+      { t: '「麻烦」', s: 0 },
+      { t: '「家人」', s: 1 },
+      { t: '「挺可爱的家伙」', s: 2 },
+      { t: '「我这辈子最重要的人之一」', s: 3 }
+    ]}
+  ];
+
+  /* ============================================================
+     状态与工具
+     ============================================================ */
+
+  const TOTAL_SCORE = 90;
+  const CIRC = 2 * Math.PI * 52;
+
+  const state = {
+    index: 0,
+    answers: new Map(),
+    options: [],
+    result: null
+  };
+
+  const el = {
+    screenIntro: document.getElementById('screenIntro'),
+    screenQuiz: document.getElementById('screenQuiz'),
+    screenResult: document.getElementById('screenResult'),
+    startBtn: document.getElementById('startBtn'),
+    qIndex: document.getElementById('qIndex'),
+    qRemain: document.getElementById('qRemain'),
+    progressBar: document.getElementById('progressBar'),
+    qCard: document.getElementById('qCard'),
+    qTitle: document.getElementById('qTitle'),
+    options: document.getElementById('options'),
+    prevBtn: document.getElementById('prevBtn'),
+    nextBtn: document.getElementById('nextBtn'),
+    resultRoot: document.getElementById('resultRoot'),
+    lvText: document.getElementById('lvText'),
+    resultName: document.getElementById('resultName'),
+    resultEn: document.getElementById('resultEn'),
+    resultTagline: document.getElementById('resultTagline'),
+    ringFill: document.getElementById('ringFill'),
+    scoreNum: document.getElementById('scoreNum'),
+    scoreDesc: document.getElementById('scoreDesc'),
+    scoreNext: document.getElementById('scoreNext'),
+    dims: document.getElementById('dims'),
+    analysis: document.getElementById('analysis'),
+    tags: document.getElementById('tags'),
+    ladder: document.getElementById('ladder'),
+    advice: document.getElementById('advice'),
+    copyBtn: document.getElementById('copyBtn'),
+    retryBtn: document.getElementById('retryBtn'),
+    toast: document.getElementById('toast'),
+    bgDeco: document.getElementById('bgDeco')
+  };
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  // 按题目序号做确定性洗牌，让每道题的选项位置不一样，且刷新后保持一致
+  function seededShuffle(arr, seed) {
+    const a = arr.slice();
+    let s = seed * 9301 + 49297;
+    for (let i = a.length - 1; i > 0; i--) {
+      s = (s * 9301 + 49297) % 233280;
+      const j = Math.floor((s / 233280) * (i + 1));
+      const tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function initOptions() {
+    state.options = QUESTIONS.map(function (q, i) {
+      return seededShuffle(q.options, i + 1);
+    });
+  }
+
+  /* ============================================================
+     背景花瓣
+     ============================================================ */
+
+  function buildPetals() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const colors = [
+      'linear-gradient(135deg, rgba(255,150,190,.55), rgba(180,140,255,.28))',
+      'linear-gradient(135deg, rgba(255,190,215,.42), rgba(255,150,190,.18))',
+      'linear-gradient(135deg, rgba(180,160,255,.4), rgba(255,150,190,.2))'
+    ];
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElement('i');
+      const size = 6 + Math.random() * 10;
+      p.className = 'petal';
+      p.style.width = size.toFixed(1) + 'px';
+      p.style.height = (size * 0.78).toFixed(1) + 'px';
+      p.style.left = (Math.random() * 100).toFixed(2) + 'vw';
+      p.style.background = colors[i % colors.length];
+      p.style.opacity = (0.14 + Math.random() * 0.3).toFixed(2);
+      p.style.animationDuration = (11 + Math.random() * 15).toFixed(1) + 's';
+      p.style.animationDelay = (-Math.random() * 24).toFixed(1) + 's';
+      frag.appendChild(p);
+    }
+    el.bgDeco.appendChild(frag);
+  }
+
+  /* ============================================================
+     切屏
+     ============================================================ */
+
+  function showScreen(name) {
+    el.screenIntro.classList.toggle('active', name === 'Intro');
+    el.screenQuiz.classList.toggle('active', name === 'Quiz');
+    el.screenResult.classList.toggle('active', name === 'Result');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  /* ============================================================
+     答题流程
+     ============================================================ */
+
+  function renderQuestion() {
+    const i = state.index;
+    const q = QUESTIONS[i];
+    const opts = state.options[i];
+    const picked = state.answers.get(i);
+
+    el.qIndex.textContent = pad2(i + 1);
+    el.qRemain.textContent = '剩余 ' + Math.max(0, QUESTIONS.length - i - 1) + ' 题';
+    el.qTitle.textContent = q.q;
+    el.progressBar.style.width = (state.answers.size / QUESTIONS.length * 100) + '%';
+
+    el.options.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    opts.forEach(function (opt, oi) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt' + (picked === oi ? ' selected' : '');
+      btn.dataset.oi = String(oi);
+      btn.innerHTML =
+        '<span class="opt-key">' + letters[oi] + '</span>' +
+        '<span class="opt-text"></span>';
+      btn.querySelector('.opt-text').textContent = opt.t;
+      btn.addEventListener('click', function () {
+        selectOption(oi);
+      });
+      el.options.appendChild(btn);
+    });
+
+    el.prevBtn.disabled = i === 0;
+    el.nextBtn.disabled = picked === undefined;
+    el.nextBtn.textContent = i === QUESTIONS.length - 1 ? '查看结果 ✨' : '下一题 →';
+
+    el.qCard.classList.remove('swap');
+    void el.qCard.offsetWidth;
+    el.qCard.classList.add('swap');
+  }
+
+  function selectOption(oi) {
+    state.answers.set(state.index, oi);
+    Array.prototype.forEach.call(el.options.children, function (btn) {
+      btn.classList.toggle('selected', Number(btn.dataset.oi) === oi);
+    });
+    el.nextBtn.disabled = false;
+    el.progressBar.style.width = (state.answers.size / QUESTIONS.length * 100) + '%';
+  }
+
+  function nextQuestion() {
+    if (state.answers.get(state.index) === undefined) return;
+    if (state.index < QUESTIONS.length - 1) {
+      state.index += 1;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      finish();
+    }
+  }
+
+  function prevQuestion() {
+    if (state.index === 0) return;
+    state.index -= 1;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function startQuiz() {
+    state.index = 0;
+    state.answers.clear();
+    state.result = null;
+    showScreen('Quiz');
+    renderQuestion();
+  }
+
+  /* ============================================================
+     计分与结果
+     ============================================================ */
+
+  function computeResult() {
+    let total = 0;
+    const dims = {};
+    DIMENSIONS.forEach(function (d) { dims[d.key] = 0; });
+
+    QUESTIONS.forEach(function (q, i) {
+      const oi = state.answers.get(i);
+      const opt = state.options[i][oi];
+      if (!opt) return;
+      total += opt.s;
+      dims[q.dim] += opt.s;
+    });
+
+    let level = LEVELS[0];
+    for (let i = 0; i < LEVELS.length; i++) {
+      if (total >= LEVELS[i].min && total <= LEVELS[i].max) { level = LEVELS[i]; break; }
+    }
+    return { total: total, dims: dims, level: level };
+  }
+
+  function animateNumber(node, to) {
+    const start = performance.now();
+    const dur = 1000;
+    function tick(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = String(Math.round(to * eased));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function renderResult() {
+    const r = state.result;
+    const level = r.level;
+
+    el.screenResult.style.setProperty('--lv', level.color);
+
+    el.lvText.textContent = 'LEVEL ' + pad2(level.lv);
+    el.resultName.textContent = level.name;
+    el.resultEn.textContent = level.en;
+    el.resultTagline.textContent = level.tagline;
+    el.analysis.textContent = level.desc;
+    el.advice.textContent = level.advice;
+
+    el.tags.innerHTML = '';
+    level.tags.forEach(function (t) {
+      const span = document.createElement('span');
+      span.className = 'tag';
+      span.textContent = t;
+      el.tags.appendChild(span);
+    });
+
+    el.scoreNum.textContent = '0';
+    animateNumber(el.scoreNum, r.total);
+
+    el.ringFill.style.transition = 'none';
+    el.ringFill.style.strokeDasharray = String(CIRC);
+    el.ringFill.style.strokeDashoffset = String(CIRC);
+    void el.ringFill.getBoundingClientRect();
+    el.ringFill.style.transition = 'stroke-dashoffset 1.25s cubic-bezier(.2,.8,.2,1)';
+    el.ringFill.style.strokeDashoffset = String(CIRC * (1 - r.total / TOTAL_SCORE));
+
+    el.scoreDesc.textContent = level.note;
+
+    let next = null;
+    for (let i = 0; i < LEVELS.length; i++) {
+      if (LEVELS[i].min > r.total) { next = LEVELS[i]; break; }
+    }
+    el.scoreNext.textContent = next
+      ? '距离 Lv.' + next.lv + '「' + next.name + '」还差 ' + (next.min - r.total) + ' 分'
+      : '已达最高等级，无可救药。';
+
+    el.dims.innerHTML = DIMENSIONS.map(function (d) {
+      const v = r.dims[d.key] || 0;
+      return '<div class="dim-row">' +
+        '<div class="dim-name">' + d.name + '</div>' +
+        '<div class="dim-track"><div class="dim-fill" data-w="' + (v / 18 * 100).toFixed(2) + '"></div></div>' +
+        '<div class="dim-val">' + v + ' / 18</div>' +
+      '</div>';
+    }).join('');
+
+    requestAnimationFrame(function () {
+      Array.prototype.forEach.call(el.dims.querySelectorAll('.dim-fill'), function (f) {
+        f.style.width = f.dataset.w + '%';
+      });
+    });
+
+    el.ladder.innerHTML = LEVELS.map(function (l) {
+      return '<li class="ladder-item' + (l.lv === level.lv ? ' current' : '') + '">' +
+        '<span class="ladder-lv">Lv.' + l.lv + '</span>' +
+        '<span class="ladder-name">' + l.name + '</span>' +
+        '<span class="ladder-range">' + l.min + '–' + l.max + '</span>' +
+      '</li>';
+    }).join('');
+
+    el.resultRoot.classList.remove('in');
+    void el.resultRoot.offsetWidth;
+    el.resultRoot.classList.add('in');
+  }
+
+  function finish() {
+    state.result = computeResult();
+    renderResult();
+    showScreen('Result');
+  }
+
+  /* ============================================================
+     复制 / 提示
+     ============================================================ */
+
+  let toastTimer = null;
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.toast.classList.remove('show');
+    }, 2000);
+  }
+
+  function copyResult() {
+    if (!state.result) return;
+    const r = state.result;
+    const text = [
+      '【妹控程度测试】',
+      '得分：' + r.total + ' / ' + TOTAL_SCORE,
+      '等级：Lv.' + r.level.lv + '「' + r.level.name + '」',
+      r.level.tagline,
+      '',
+      '你也来测测自己的妹控指数吧。'
+    ].join('\n');
+
+    function fallback() {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? '结果已复制到剪贴板' : '复制失败，请手动截图');
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('结果已复制到剪贴板');
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ============================================================
+     事件绑定
+     ============================================================ */
+
+  el.startBtn.addEventListener('click', startQuiz);
+  el.nextBtn.addEventListener('click', nextQuestion);
+  el.prevBtn.addEventListener('click', prevQuestion);
+  el.retryBtn.addEventListener('click', startQuiz);
+  el.copyBtn.addEventListener('click', copyResult);
+
+  document.addEventListener('keydown', function (e) {
+    if (!el.screenQuiz.classList.contains('active')) return;
+
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevQuestion(); return; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); nextQuestion(); return; }
+    if (e.key === 'Enter') {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      e.preventDefault();
+      nextQuestion();
+      return;
+    }
+    if (/^[1-4]$/.test(e.key)) {
+      e.preventDefault();
+      selectOption(Number(e.key) - 1);
+      return;
+    }
+    if (/^[a-dA-D]$/.test(e.key)) {
+      e.preventDefault();
+      selectOption(e.key.toUpperCase().charCodeAt(0) - 65);
+    }
+  });
+
+  /* ============================================================
+     启动
+     ============================================================ */
+
+  function boot() {
+    initOptions();
+    buildPetals();
+
+    // 本地预览用：?demo=1..5 直接渲染对应等级的结果页（不写进界面）
+    const demo = new URLSearchParams(location.search).get('demo');
+    const demoLv = Number(demo);
+    if (demo && LEVELS[demoLv - 1]) {
+      const level = LEVELS[demoLv - 1];
+      const target = Math.round((level.min + level.max) / 2);
+      const base = Math.floor(target / QUESTIONS.length);
+      const rem = target % QUESTIONS.length;
+      state.answers.clear();
+      QUESTIONS.forEach(function (q, i) {
+        const want = base + (i < rem ? 1 : 0);
+        let oi = state.options[i].findIndex(function (o) { return o.s === want; });
+        if (oi < 0) oi = 0;
+        state.answers.set(i, oi);
+      });
+      finish();
+    }
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
