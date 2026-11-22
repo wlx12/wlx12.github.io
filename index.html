@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0812">
-<meta name="description" content="30 道题测出你的妹控程度，五个等级，从「妹妹快点去死吧」到「妹妹和我结婚吧」。">
+<meta name="description" content="150 道题库随机抽题，测出你的妹控程度，五个等级，从「妹妹快点去死吧」到「妹妹和我结婚吧」。">
 <title>妹控程度测试 · 30 题测出你的妹控等级</title>
 <style>
   :root{
@@ -73,9 +73,7 @@
     background:linear-gradient(100deg,#fff 4%,#ffb3cd 42%,#c4b5fd 88%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .intro-sub{color:var(--muted);font-size:15px;line-height:1.95;margin:0 auto 28px;max-width:440px}
-  .intro-meta{display:flex;align-items:center;justify-content:center;gap:13px;font-size:11.5px;color:#8d7f98;letter-spacing:.05em;margin-bottom:36px}
-  .intro-meta i{width:3px;height:3px;border-radius:50%;background:#5b4e66;display:block}
+  .intro-sub{color:var(--muted);font-size:15px;line-height:1.95;margin:0 auto 34px;max-width:440px}
   .intro-tip{margin:28px auto 0;font-size:11.5px;line-height:2;color:#6f6279;max-width:380px}
 
   /* ---------- 模式选择 ---------- */
@@ -299,24 +297,21 @@
         <div class="kicker">SISTER COMPLEX TEST</div>
         <h1 class="intro-title"><span class="grad">妹控</span>程度测试</h1>
         <p class="intro-sub">对亲妹、表妹、堂妹，你的态度到底差多少？<br>凭第一直觉作答，没有标准答案。</p>
-        <div class="intro-meta">
-          <span>快速 10 题</span><i></i><span>完整 30 题</span><i></i><span>5 个等级</span>
-        </div>
         <div class="mode-pick">
           <button class="mode-card primary" data-mode="quick" type="button">
             <span class="mode-badge">QUICK · 10 Q</span>
             <span class="mode-name">快速测试</span>
-            <span class="mode-desc">10 道题，约 1 分钟<br>先看个大概</span>
+            <span class="mode-desc">随机抽 10 道，约 1 分钟<br>先看个大概</span>
             <span class="mode-arrow">→</span>
           </button>
           <button class="mode-card" data-mode="full" type="button">
             <span class="mode-badge">FULL · 30 Q</span>
             <span class="mode-name">完整测试</span>
-            <span class="mode-desc">30 道题，约 3 分钟<br>五个维度全解析</span>
+            <span class="mode-desc">随机抽 30 道，约 3 分钟<br>五个维度全解析</span>
             <span class="mode-arrow">→</span>
           </button>
         </div>
-        <p class="intro-tip">没有亲妹妹？也可以代入表妹、堂妹作答。<br>本测试仅供娱乐，请勿当真。</p>
+        <p class="intro-tip">没有亲妹妹？也可以代入表妹、堂妹作答。<br>每次从题库随机抽题，测两次可能不一样。</p>
       </div>
     </section>
 
@@ -663,7 +658,733 @@
       { t: '不吭声', s: 1 },
       { t: '「她确实挺好」，嘴上服软', s: 2 },
       { t: '「那可不，我堂妹」，语气还挺骄傲', s: 3 }
-    ]}
+    ]},
+
+    /* ---------- close 亲密指数（新增 24） ---------- */
+    { id: 31, dim: 'close', who: 'sister', q: '妹妹放学回家，书包一扔就瘫在沙发上，一句话不说。你：', options: [
+      { t: '问她「怎么了」', s: 2 },
+      { t: '「哦」一声，继续刷手机', s: 0 },
+      { t: '递瓶水过去，等她开口', s: 3 },
+      { t: '「又和谁吵架了」', s: 1 }
+    ]},
+    { id: 32, dim: 'close', who: 'sister', q: '晚上一起看电视，你想看球赛，她想看综艺，遥控器就在中间。你：', options: [
+      { t: '直接换到球赛', s: 0 },
+      { t: '「看你的吧」，起身回房', s: 1 },
+      { t: '商量好一人看半小时', s: 2 },
+      { t: '陪她看综艺，最后还记住了里面所有嘉宾的名字', s: 3 }
+    ]},
+    { id: 33, dim: 'close', who: 'sister', q: '妹妹下周生日。你：', options: [
+      { t: '忘了，她提醒才想起来', s: 0 },
+      { t: '当天发个红包了事', s: 1 },
+      { t: '提前买好她随口提过的那件东西', s: 2 },
+      { t: '提前一周订蛋糕、约好全家吃饭，还藏了两个礼物', s: 3 }
+    ]},
+    { id: 34, dim: 'close', who: 'sister', q: '半夜刷朋友圈，看到妹妹发了三个字：「好累啊」。你：', options: [
+      { t: '划过去，明天再说', s: 0 },
+      { t: '点个赞', s: 1 },
+      { t: '私聊问一句「怎么了」', s: 2 },
+      { t: '直接打电话过去', s: 3 }
+    ]},
+    { id: 35, dim: 'close', who: 'sister', q: '妹妹考试考砸了，回家把房门一关。你：', options: [
+      { t: '不管，考砸是她自己的事', s: 0 },
+      { t: '敲门说一句「下次努力」', s: 1 },
+      { t: '煮碗面端到门口', s: 2 },
+      { t: '等她开门，陪她把错题一道一道过了一遍', s: 3 }
+    ]},
+    { id: 36, dim: 'close', who: 'sister', q: '你住校一周没回家，进门时妹妹第一句是「你怎么才回来」。你：', options: [
+      { t: '「关你什么事」', s: 0 },
+      { t: '「学校有事」', s: 1 },
+      { t: '「想我了？」然后笑了', s: 2 },
+      { t: '放下包就问：这一周你都干了什么', s: 3 }
+    ]},
+    { id: 37, dim: 'close', who: 'sister', q: '妹妹第一次下厨，炒了一盘卖相很差的菜端到你面前。你：', options: [
+      { t: '「我不饿」', s: 0 },
+      { t: '尝一口，说「还行」', s: 1 },
+      { t: '全吃完，说「下次少放点盐」', s: 2 },
+      { t: '拍照发朋友圈：「我妹做的」', s: 3 }
+    ]},
+    { id: 38, dim: 'close', who: 'sister', q: '家庭聚会，妹妹全程低头玩手机，长辈脸色不太好。你：', options: [
+      { t: '假装没看见', s: 0 },
+      { t: '小声提醒她「别玩了」', s: 1 },
+      { t: '把话题引开，替她解围', s: 2 },
+      { t: '坐过去陪她一起玩，顺便挡掉所有追问', s: 3 }
+    ]},
+    { id: 39, dim: 'close', who: 'cousin', q: '表妹来你家住，早上十点还赖在床上。你：', options: [
+      { t: '不管，自己出门', s: 0 },
+      { t: '敲敲门喊一声「起床了」', s: 1 },
+      { t: '把早饭放桌上，留张纸条', s: 2 },
+      { t: '坐在床边等她醒，说「再睡十分钟」', s: 3 }
+    ]},
+    { id: 40, dim: 'close', who: 'cousin', q: '表妹微信问「哥，你那个充电宝借我用下」。你：', options: [
+      { t: '「没有」', s: 0 },
+      { t: '「自己找」', s: 1 },
+      { t: '「在抽屉里，用完放回去」', s: 2 },
+      { t: '直接送她了，还顺手塞了根数据线', s: 3 }
+    ]},
+    { id: 41, dim: 'close', who: 'cousin', q: '表妹发消息来借你当年的高中笔记。你：', options: [
+      { t: '「早扔了」', s: 0 },
+      { t: '「自己网上找」', s: 1 },
+      { t: '翻出来拍照发给她', s: 2 },
+      { t: '翻出来整理成电子版，还标了重点', s: 3 }
+    ]},
+    { id: 42, dim: 'close', who: 'cousin', q: '过年守岁，表妹困得直打哈欠，还硬撑着说要陪你到十二点。你：', options: [
+      { t: '不理她，自己刷手机', s: 0 },
+      { t: '「困就去睡」', s: 1 },
+      { t: '「撑不住就睡吧，明年还有」', s: 2 },
+      { t: '给她披件外套，说「那我们一起守」', s: 3 }
+    ]},
+    { id: 43, dim: 'close', who: 'cousin', q: '表妹去外地上大学，第一个寒假拖着箱子站在你家门口。你：', options: [
+      { t: '「怎么不提前说」', s: 0 },
+      { t: '「回来了」', s: 1 },
+      { t: '接过箱子，问「路上累不累」', s: 2 },
+      { t: '房间早就收拾好了，冰箱里还放着她爱吃的东西', s: 3 }
+    ]},
+    { id: 44, dim: 'close', who: 'cousin', q: '你生日，收到表妹寄来的一张手写卡片。你：', options: [
+      { t: '没当回事，转头就忘了', s: 0 },
+      { t: '扫一眼就收起来', s: 1 },
+      { t: '认真读完，发消息说「谢谢」', s: 2 },
+      { t: '把卡片夹在常看的书里，翻到就会笑', s: 3 }
+    ]},
+    { id: 45, dim: 'close', who: 'cousin', q: '表妹安利给你一部剧，说「真的超好看，你一定要看」。你：', options: [
+      { t: '「不看」', s: 0 },
+      { t: '「有空再说」', s: 1 },
+      { t: '看了两集，跟她说「还行」', s: 2 },
+      { t: '一口气追完，还跟她讨论剧情到半夜', s: 3 }
+    ]},
+    { id: 46, dim: 'close', who: 'cousin', q: '家族群里表妹@你：「哥在吗？」你：', options: [
+      { t: '隔很久才回一个「？」', s: 0 },
+      { t: '回「在」', s: 1 },
+      { t: '「在，怎么了」', s: 2 },
+      { t: '秒回，还私聊追问「是不是有事」', s: 3 }
+    ]},
+    { id: 47, dim: 'close', who: 'tang', q: '堂妹刚加你微信，第一句是「哥，我是XX」。你：', options: [
+      { t: '通过之后就没再说话', s: 0 },
+      { t: '回个「嗯」', s: 1 },
+      { t: '「知道，小时候见过」', s: 2 },
+      { t: '「记得，你小时候还抢过我玩具」，然后聊了一晚上', s: 3 }
+    ]},
+    { id: 48, dim: 'close', who: 'tang', q: '春节走亲戚，一桌人吃饭，堂妹正好坐你旁边。你：', options: [
+      { t: '全程和大人聊天，没怎么理她', s: 0 },
+      { t: '各吃各的', s: 1 },
+      { t: '偶尔给她夹个菜', s: 2 },
+      { t: '整场都在跟她聊，还帮她挡了几杯酒', s: 3 }
+    ]},
+    { id: 49, dim: 'close', who: 'tang', q: '堂妹来你的城市考试，发消息问「哥，这边有什么好吃的」。你：', options: [
+      { t: '「自己搜」', s: 0 },
+      { t: '发个定位', s: 1 },
+      { t: '推荐几家店，还说「考完请你吃饭」', s: 2 },
+      { t: '直接订好位置，考完去接她', s: 3 }
+    ]},
+    { id: 50, dim: 'close', who: 'tang', q: '堂妹在朋友圈发「求推荐一部下饭剧」。你：', options: [
+      { t: '划过去', s: 0 },
+      { t: '点个赞', s: 1 },
+      { t: '评论一部剧名', s: 2 },
+      { t: '私聊发了一整个片单，还问她最近怎么样', s: 3 }
+    ]},
+    { id: 51, dim: 'close', who: 'tang', q: '家族群抢红包，堂妹手气最佳，冒出来一句「谢谢各位老板」。你：', options: [
+      { t: '不吭声', s: 0 },
+      { t: '发个「666」', s: 1 },
+      { t: '起哄「请客请客」', s: 2 },
+      { t: '私发一个红包给她：「拿着买奶茶」', s: 3 }
+    ]},
+    { id: 52, dim: 'close', who: 'tang', q: '堂妹大学毕业，发消息问「哥，我拍毕业照，你来吗」。你：', options: [
+      { t: '「太远了，不去了」', s: 0 },
+      { t: '「看情况」', s: 1 },
+      { t: '「去」，然后请了假', s: 2 },
+      { t: '提前一天到，还带了一束花', s: 3 }
+    ]},
+    { id: 53, dim: 'close', who: 'tang', q: '堂妹换了新头像，是一张自拍。你：', options: [
+      { t: '没注意', s: 0 },
+      { t: '看一眼，觉得还行', s: 1 },
+      { t: '评论一句「好看」', s: 2 },
+      { t: '保存下来，还问她是不是瘦了', s: 3 }
+    ]},
+    { id: 54, dim: 'close', who: 'tang', q: '堂妹打电话来，第一句是「哥，你在忙吗」。你：', options: [
+      { t: '「忙，等会说」', s: 0 },
+      { t: '「什么事」', s: 1 },
+      { t: '「不忙，你说」', s: 2 },
+      { t: '放下手里的事，走到安静的地方听她讲', s: 3 }
+    ]},
+    /* ---------- guard 守护指数（新增 24） ---------- */
+    { id: 55, dim: 'guard', who: 'sister', q: '妹妹被同学借了钱一直不还，她不好意思开口要。你：', options: [
+      { t: '「自己的事自己解决」', s: 0 },
+      { t: '「多少钱，我转你」', s: 1 },
+      { t: '「我陪你去要」', s: 2 },
+      { t: '直接找那个同学，把钱要了回来', s: 3 }
+    ]},
+    { id: 56, dim: 'guard', who: 'sister', q: '妹妹被老师冤枉抄作业，回家气得饭都不吃。你：', options: [
+      { t: '「老师也是为你好」', s: 0 },
+      { t: '「明天跟老师解释一下」', s: 1 },
+      { t: '帮她把作业过程理清楚，让她去说清楚', s: 2 },
+      { t: '第二天直接去学校找老师', s: 3 }
+    ]},
+    { id: 57, dim: 'guard', who: 'sister', q: '晚上九点妹妹还没回家，电话也不接。你：', options: [
+      { t: '继续打游戏', s: 0 },
+      { t: '发条消息问「在哪」', s: 1 },
+      { t: '打电话问她的同学', s: 2 },
+      { t: '出门沿着她常走的路找', s: 3 }
+    ]},
+    { id: 58, dim: 'guard', who: 'sister', q: '妹妹说有个网友约她周末见面，对方「人很好」。你：', options: [
+      { t: '「随便你」', s: 0 },
+      { t: '「注意安全」', s: 1 },
+      { t: '问清楚对方是谁、在哪见', s: 2 },
+      { t: '坚持陪她去，或者干脆不许去', s: 3 }
+    ]},
+    { id: 59, dim: 'guard', who: 'sister', q: '妹妹最近节食减肥，晚饭只吃一个苹果。你：', options: [
+      { t: '「挺好，瘦点好看」', s: 0 },
+      { t: '「别减太狠」', s: 1 },
+      { t: '给她盛半碗饭，说「吃完再减」', s: 2 },
+      { t: '查了一堆健康饮食的资料发给她', s: 3 }
+    ]},
+    { id: 60, dim: 'guard', who: 'sister', q: '妹妹说她在班里被小团体排挤了。你：', options: [
+      { t: '「想开点」', s: 0 },
+      { t: '「那就不跟她们玩」', s: 1 },
+      { t: '听她讲完整件事，帮她分析', s: 2 },
+      { t: '第二天去学校门口等她，带她去吃好吃的', s: 3 }
+    ]},
+    { id: 61, dim: 'guard', who: 'sister', q: '妹妹第一次一个人坐地铁，坐反了方向，在群里发了个哭脸。你：', options: [
+      { t: '回个「哈哈」', s: 0 },
+      { t: '「看导航」', s: 1 },
+      { t: '打电话一步步教她换乘', s: 2 },
+      { t: '直接打车过去接她', s: 3 }
+    ]},
+    { id: 62, dim: 'guard', who: 'sister', q: '妹妹手机被偷了，哭着给你打电话。你：', options: [
+      { t: '「自己报警」', s: 0 },
+      { t: '「先挂失」', s: 1 },
+      { t: '帮她冻结账号、报警、挂失，一条龙办完', s: 2 },
+      { t: '请假陪她跑了一下午，还给她买了新手机', s: 3 }
+    ]},
+    { id: 63, dim: 'guard', who: 'cousin', q: '表妹被家里催着去相亲，发消息跟你吐槽。你：', options: [
+      { t: '「去看看呗」', s: 0 },
+      { t: '「长辈也是好意」', s: 1 },
+      { t: '听她吐槽完，说「不想去就别去」', s: 2 },
+      { t: '主动去跟长辈说「她还小，别催了」', s: 3 }
+    ]},
+    { id: 64, dim: 'guard', who: 'cousin', q: '表妹在外地打工，被老板拖欠工资。你：', options: [
+      { t: '「自己想办法」', s: 0 },
+      { t: '「去劳动局问问」', s: 1 },
+      { t: '帮她查维权流程，整理证据', s: 2 },
+      { t: '打电话过去帮她交涉，还先转了一笔钱', s: 3 }
+    ]},
+    { id: 65, dim: 'guard', who: 'cousin', q: '表妹考研失败，不敢告诉家里，只告诉了你。你：', options: [
+      { t: '「哦」', s: 0 },
+      { t: '「明年再来」', s: 1 },
+      { t: '陪她聊了一晚上，帮她分析下一步', s: 2 },
+      { t: '第二天就订票去看她，怕她一个人扛不住', s: 3 }
+    ]},
+    { id: 66, dim: 'guard', who: 'cousin', q: '半夜十二点，表妹发消息说「哥，我有点难过」。你：', options: [
+      { t: '第二天再回', s: 0 },
+      { t: '「怎么了」', s: 1 },
+      { t: '打电话过去听她说', s: 2 },
+      { t: '一直陪她聊到她睡着', s: 3 }
+    ]},
+    { id: 67, dim: 'guard', who: 'cousin', q: '表妹说她在学校被室友孤立了。你：', options: [
+      { t: '「别理她们」', s: 0 },
+      { t: '「跟辅导员说说」', s: 1 },
+      { t: '听她讲细节，帮她想对策', s: 2 },
+      { t: '直接联系她的辅导员了解情况', s: 3 }
+    ]},
+    { id: 68, dim: 'guard', who: 'cousin', q: '表妹一个人搬家，发朋友圈说「累瘫了」。你：', options: [
+      { t: '点个赞', s: 0 },
+      { t: '评论「辛苦」', s: 1 },
+      { t: '打电话问她要不要帮忙', s: 2 },
+      { t: '第二天就过去帮她搬', s: 3 }
+    ]},
+    { id: 69, dim: 'guard', who: 'cousin', q: '表妹手机丢了，家里人联系不上她，她最后一条消息是早上发的。你：', options: [
+      { t: '等她自己联系', s: 0 },
+      { t: '在群里问一句', s: 1 },
+      { t: '打电话问她的同学朋友', s: 2 },
+      { t: '直接买票过去找她', s: 3 }
+    ]},
+    { id: 70, dim: 'guard', who: 'cousin', q: '表妹说同学推荐她买一个「稳赚不赔」的课，要五千块。你：', options: [
+      { t: '「你自己的钱自己决定」', s: 0 },
+      { t: '「别买」', s: 1 },
+      { t: '帮她查了一下，发现是骗局', s: 2 },
+      { t: '把链接举报了，还给她转了好几篇防骗文章', s: 3 }
+    ]},
+    { id: 71, dim: 'guard', who: 'tang', q: '堂妹在家族群里被长辈数落「这么大了还不结婚」。你：', options: [
+      { t: '跟着看热闹', s: 0 },
+      { t: '不吭声', s: 1 },
+      { t: '「她还年轻，不着急」', s: 2 },
+      { t: '「我妹的事我做主」，直接把话题接过去', s: 3 }
+    ]},
+    { id: 72, dim: 'guard', who: 'tang', q: '堂妹实习被同事甩锅，背了黑锅。你：', options: [
+      { t: '「职场都这样」', s: 0 },
+      { t: '「跟领导解释」', s: 1 },
+      { t: '帮她把事情经过理清楚，教她怎么留证据', s: 2 },
+      { t: '直接教她怎么反击，还说「不行我帮你找人」', s: 3 }
+    ]},
+    { id: 73, dim: 'guard', who: 'tang', q: '堂妹坐夜班火车回家，凌晨三点到站。你：', options: [
+      { t: '「自己打车」', s: 0 },
+      { t: '「注意安全」', s: 1 },
+      { t: '问她要不要接', s: 2 },
+      { t: '提前到站台等她，还带了件外套', s: 3 }
+    ]},
+    { id: 74, dim: 'guard', who: 'tang', q: '堂妹租房遇到黑中介，押金不退。你：', options: [
+      { t: '「几百块算了」', s: 0 },
+      { t: '「报警试试」', s: 1 },
+      { t: '帮她查投诉渠道、整理合同', s: 2 },
+      { t: '请假陪她去交涉', s: 3 }
+    ]},
+    { id: 75, dim: 'guard', who: 'tang', q: '堂妹一个人在医院挂水，发消息说「有点无聊」。你：', options: [
+      { t: '回个表情包', s: 0 },
+      { t: '「多喝热水」', s: 1 },
+      { t: '打电话陪她聊', s: 2 },
+      { t: '直接过去陪她，还带了粥', s: 3 }
+    ]},
+    { id: 76, dim: 'guard', who: 'tang', q: '堂妹发的视频被恶意评论刷屏，她在群里说「好难受」。你：', options: [
+      { t: '「别理他们」', s: 0 },
+      { t: '「关评论」', s: 1 },
+      { t: '帮她把评论举报了', s: 2 },
+      { t: '一条条截图存证，还发了条评论怼回去', s: 3 }
+    ]},
+    { id: 77, dim: 'guard', who: 'tang', q: '堂妹高考志愿被家里逼着报师范，她其实想学设计。你：', options: [
+      { t: '「听家里的」', s: 0 },
+      { t: '「你自己想清楚」', s: 1 },
+      { t: '帮她一起查了两个专业的就业情况', s: 2 },
+      { t: '主动去跟她爸妈聊了一次', s: 3 }
+    ]},
+    { id: 78, dim: 'guard', who: 'tang', q: '堂妹在学校崴了脚，一个人回宿舍。你：', options: [
+      { t: '「贴个膏药」', s: 0 },
+      { t: '「去医院看看」', s: 1 },
+      { t: '打电话问她严不严重', s: 2 },
+      { t: '给她点了外卖和药，还让她同学去接', s: 3 }
+    ]},
+    /* ---------- own 独占指数（新增 24） ---------- */
+    { id: 79, dim: 'own', who: 'sister', q: '妹妹和闺蜜去旅游一周，朋友圈每天都是合照，其中有个男生。你：', options: [
+      { t: '不关心', s: 0 },
+      { t: '点个赞', s: 1 },
+      { t: '私聊问「那男的是谁」', s: 2 },
+      { t: '一天刷八次她朋友圈，越看越不对劲', s: 3 }
+    ]},
+    { id: 80, dim: 'own', who: 'sister', q: '妹妹在客厅给一个男生发语音，喊了声「哥哥」。你：', options: [
+      { t: '无所谓', s: 0 },
+      { t: '「叫得挺亲」', s: 1 },
+      { t: '「谁啊」，脸有点黑', s: 2 },
+      { t: '直接拿过她的手机看了一眼', s: 3 }
+    ]},
+    { id: 81, dim: 'own', who: 'sister', q: '妹妹开始追星，房间里贴满了海报。你：', options: [
+      { t: '「幼稚」', s: 0 },
+      { t: '「随她」', s: 1 },
+      { t: '记住了她偶像的名字', s: 2 },
+      { t: '偷偷买了张演唱会门票', s: 3 }
+    ]},
+    { id: 82, dim: 'own', who: 'sister', q: '妹妹和同学打游戏，一晚上没回你消息。你：', options: [
+      { t: '自己也玩去了', s: 0 },
+      { t: '等她回', s: 1 },
+      { t: '发消息问「什么时候结束」', s: 2 },
+      { t: '挨个问了她同学「你们在哪玩」', s: 3 }
+    ]},
+    { id: 83, dim: 'own', who: 'sister', q: '妹妹穿了你送的外套，去赴一个男生的约。你：', options: [
+      { t: '没感觉', s: 0 },
+      { t: '「玩得开心」', s: 1 },
+      { t: '「这么冷还出门」，让她换件厚的', s: 2 },
+      { t: '站在门口问她「几点回来」', s: 3 }
+    ]},
+    { id: 84, dim: 'own', who: 'sister', q: '妹妹有了喜欢的人，第一个跑来告诉你。你：', options: [
+      { t: '「跟我也没关系」', s: 0 },
+      { t: '「哦，谁啊」', s: 1 },
+      { t: '听她讲，偶尔问两句', s: 2 },
+      { t: '听完一晚上没睡着，第二天特意去「偶遇」那个人', s: 3 }
+    ]},
+    { id: 85, dim: 'own', who: 'sister', q: '妹妹手机屏幕亮了，你瞥到她把一个男生备注成「特别关心」。你：', options: [
+      { t: '假装没看见', s: 0 },
+      { t: '「这人谁」', s: 1 },
+      { t: '「别聊太晚」', s: 2 },
+      { t: '记住了那个名字，开始留意', s: 3 }
+    ]},
+    { id: 86, dim: 'own', who: 'sister', q: '妹妹发消息说「周末和同学出去玩，不回家了」。你：', options: [
+      { t: '「好」', s: 0 },
+      { t: '「跟谁，去哪」', s: 1 },
+      { t: '「几点回」', s: 2 },
+      { t: '「我去接你」', s: 3 }
+    ]},
+    { id: 87, dim: 'own', who: 'cousin', q: '表妹朋友圈发「老婆生日快乐」，配图是她和另一个女生。你：', options: [
+      { t: '划过去', s: 0 },
+      { t: '点个赞', s: 1 },
+      { t: '评论「谁老婆」', s: 2 },
+      { t: '私聊问她「你俩什么关系」', s: 3 }
+    ]},
+    { id: 88, dim: 'own', who: 'cousin', q: '表妹回你消息越来越慢，从秒回变成隔天才回。你：', options: [
+      { t: '无所谓', s: 0 },
+      { t: '继续发', s: 1 },
+      { t: '问「最近很忙？」', s: 2 },
+      { t: '翻了一遍聊天记录，想是不是自己说错话', s: 3 }
+    ]},
+    { id: 89, dim: 'own', who: 'cousin', q: '表妹和另一个表哥聊得热火朝天，把你晾在一边。你：', options: [
+      { t: '正好清净', s: 0 },
+      { t: '偶尔插一句', s: 1 },
+      { t: '找个理由把她叫走', s: 2 },
+      { t: '心里不是滋味，一晚上没理她', s: 3 }
+    ]},
+    { id: 90, dim: 'own', who: 'cousin', q: '表妹谈恋爱了，对象不是你之前见过的那个。你：', options: [
+      { t: '「恭喜」', s: 0 },
+      { t: '「谁啊」', s: 1 },
+      { t: '「什么时候带出来看看」', s: 2 },
+      { t: '问了半天细节，最后说「我不太放心」', s: 3 }
+    ]},
+    { id: 91, dim: 'own', who: 'cousin', q: '表妹来你家住，却一直和男朋友打电话，一打两小时。你：', options: [
+      { t: '各忙各的', s: 0 },
+      { t: '提醒她「声音小点」', s: 1 },
+      { t: '问她「你们聊什么能聊这么久」', s: 2 },
+      { t: '故意在她旁边晃来晃去刷存在感', s: 3 }
+    ]},
+    { id: 92, dim: 'own', who: 'cousin', q: '表妹把你的微信备注从「哥」改成了「表哥」。你：', options: [
+      { t: '没注意', s: 0 },
+      { t: '觉得正常', s: 1 },
+      { t: '心里有点别扭', s: 2 },
+      { t: '直接问她「怎么改了」', s: 3 }
+    ]},
+    { id: 93, dim: 'own', who: 'cousin', q: '表妹给亲戚家的小孩辅导作业，一整个下午没理你。你：', options: [
+      { t: '无所谓', s: 0 },
+      { t: '「挺有耐心」', s: 1 },
+      { t: '过去凑热闹', s: 2 },
+      { t: '「那我呢」，语气有点酸', s: 3 }
+    ]},
+    { id: 94, dim: 'own', who: 'cousin', q: '表妹朋友圈发「陪我最多的人」，配图是她闺蜜。你：', options: [
+      { t: '划过去', s: 0 },
+      { t: '点个赞', s: 1 },
+      { t: '评论「那我呢」', s: 2 },
+      { t: '一整天都在想这句话', s: 3 }
+    ]},
+    { id: 95, dim: 'own', who: 'tang', q: '堂妹和另一个堂哥开黑，没叫你。你：', options: [
+      { t: '自己玩', s: 0 },
+      { t: '在群里说「带我一个」', s: 1 },
+      { t: '「怎么不叫我」', s: 2 },
+      { t: '私聊堂妹「以后打游戏优先找我」', s: 3 }
+    ]},
+    { id: 96, dim: 'own', who: 'tang', q: '家族合照里，你发现堂妹发朋友圈时把你裁掉了。你：', options: [
+      { t: '没注意', s: 0 },
+      { t: '笑了笑', s: 1 },
+      { t: '「我怎么被裁了」', s: 2 },
+      { t: '一张一张翻她朋友圈，看还裁了谁', s: 3 }
+    ]},
+    { id: 97, dim: 'own', who: 'tang', q: '堂妹把你送她的书签转送给了别人。你：', options: [
+      { t: '无所谓', s: 0 },
+      { t: '有点失落', s: 1 },
+      { t: '「那是我送的」', s: 2 },
+      { t: '又买了一个，写上字重新送她', s: 3 }
+    ]},
+    { id: 98, dim: 'own', who: 'tang', q: '堂妹开始管另一个哥哥叫「哥」，叫得比叫你还亲。你：', options: [
+      { t: '没感觉', s: 0 },
+      { t: '听一耳朵', s: 1 },
+      { t: '心里有点不舒服', s: 2 },
+      { t: '半开玩笑地说「哥只能有一个」', s: 3 }
+    ]},
+    { id: 99, dim: 'own', who: 'tang', q: '过年发红包，堂妹给别的亲戚都发了祝福，偏偏没给你。你：', options: [
+      { t: '不在意', s: 0 },
+      { t: '自己先发给她', s: 1 },
+      { t: '问她「我的呢」', s: 2 },
+      { t: '把红包金额翻倍发过去，等她回', s: 3 }
+    ]},
+    { id: 100, dim: 'own', who: 'tang', q: '堂妹和同学出去旅行，朋友圈发了九宫格，你之前完全不知道。你：', options: [
+      { t: '无所谓', s: 0 },
+      { t: '点个赞', s: 1 },
+      { t: '「怎么不叫我」', s: 2 },
+      { t: '问她「下次能不能带上我」', s: 3 }
+    ]},
+    { id: 101, dim: 'own', who: 'tang', q: '堂妹头像换成了和一个男生的合照。你：', options: [
+      { t: '没注意', s: 0 },
+      { t: '觉得挺配', s: 1 },
+      { t: '私聊问「男朋友？」', s: 2 },
+      { t: '盯着那张头像看了半天', s: 3 }
+    ]},
+    { id: 102, dim: 'own', who: 'tang', q: '堂妹说「我哥最好了」。你问「哪个哥」，她说是别人。你：', options: [
+      { t: '「哦」', s: 0 },
+      { t: '笑一下', s: 1 },
+      { t: '「我不算？」', s: 2 },
+      { t: '一晚上没缓过来', s: 3 }
+    ]},
+    /* ---------- dream 幻想指数（新增 24） ---------- */
+    { id: 103, dim: 'dream', who: 'sister', q: '刷到一个「兄妹日常」的短视频，评论区都在刷「好甜」。你：', options: [
+      { t: '划走', s: 0 },
+      { t: '看完没什么感觉', s: 1 },
+      { t: '多看了两遍', s: 2 },
+      { t: '顺手点进主页，把同类视频都刷了一遍', s: 3 }
+    ]},
+    { id: 104, dim: 'dream', who: 'sister', q: '邻居见了你们俩，说「你俩长得真像」。你：', options: [
+      { t: '「有吗」', s: 0 },
+      { t: '「还行」', s: 1 },
+      { t: '心里有点高兴', s: 2 },
+      { t: '回去对着镜子看了半天，还翻出她照片对比', s: 3 }
+    ]},
+    { id: 105, dim: 'dream', who: 'sister', q: '你想象十年后妹妹结婚的样子。你：', options: [
+      { t: '想不出来', s: 0 },
+      { t: '觉得还早', s: 1 },
+      { t: '心里有点复杂', s: 2 },
+      { t: '想到一半就不敢想了', s: 3 }
+    ]},
+    { id: 106, dim: 'dream', who: 'sister', q: '妹妹随手拿了你的外套穿上，袖子长出一大截。你：', options: [
+      { t: '「脱下来」', s: 0 },
+      { t: '「别弄脏了」', s: 1 },
+      { t: '觉得有点可爱', s: 2 },
+      { t: '悄悄拍了张照片', s: 3 }
+    ]},
+    { id: 107, dim: 'dream', who: 'sister', q: '你做梦梦到妹妹，醒来记不太清内容。你：', options: [
+      { t: '没当回事', s: 0 },
+      { t: '有点尴尬', s: 1 },
+      { t: '想了一会儿', s: 2 },
+      { t: '一整天都在回味', s: 3 }
+    ]},
+    { id: 108, dim: 'dream', who: 'sister', q: '看剧时妹妹突然说「哥，你以后也这样就好了」。你：', options: [
+      { t: '「哪样」', s: 0 },
+      { t: '「少看点剧」', s: 1 },
+      { t: '心里记下了', s: 2 },
+      { t: '后来真的照着做了', s: 3 }
+    ]},
+    { id: 109, dim: 'dream', who: 'sister', q: '你的搜索记录里，大概有几条和「妹妹」有关。你：', options: [
+      { t: '0 条', s: 0 },
+      { t: '1 到 2 条', s: 1 },
+      { t: '好几条', s: 2 },
+      { t: '多到自己都不好意思翻', s: 3 }
+    ]},
+    { id: 110, dim: 'dream', who: 'sister', q: '妹妹问「哥，你以后会找什么样的女朋友」。你：', options: [
+      { t: '「关你什么事」', s: 0 },
+      { t: '「不知道」', s: 1 },
+      { t: '认真想了想', s: 2 },
+      { t: '脑子里第一个冒出来的画面是她', s: 3 }
+    ]},
+    { id: 111, dim: 'dream', who: 'cousin', q: '春节合照发到家族群，亲戚说「你们家表妹真好看」。你：', options: [
+      { t: '没感觉', s: 0 },
+      { t: '「还行」', s: 1 },
+      { t: '心里默默认同', s: 2 },
+      { t: '把那张照片存了下来', s: 3 }
+    ]},
+    { id: 112, dim: 'dream', who: 'cousin', q: '表妹发消息问「哥，你觉得我好看吗」。你：', options: [
+      { t: '「不知道」', s: 0 },
+      { t: '「还行」', s: 1 },
+      { t: '「挺好看的」', s: 2 },
+      { t: '回了一大段，还反问她是不是有事', s: 3 }
+    ]},
+    { id: 113, dim: 'dream', who: 'cousin', q: '你的手机里存了表妹的照片。你：', options: [
+      { t: '一张没有', s: 0 },
+      { t: '只有合照', s: 1 },
+      { t: '有几张她单独的', s: 2 },
+      { t: '专门建了个相册', s: 3 }
+    ]},
+    { id: 114, dim: 'dream', who: 'cousin', q: '你想象过和表妹一起生活的画面。你：', options: [
+      { t: '从没想过', s: 0 },
+      { t: '一闪而过', s: 1 },
+      { t: '偶尔会想', s: 2 },
+      { t: '想得还挺具体', s: 3 }
+    ]},
+    { id: 115, dim: 'dream', who: 'cousin', q: '表妹发来一段语音，开头是一声拖长的「哥——」。你：', options: [
+      { t: '懒得点开', s: 0 },
+      { t: '听完回「嗯」', s: 1 },
+      { t: '反复听了两遍', s: 2 },
+      { t: '存下来，偶尔拿出来听', s: 3 }
+    ]},
+    { id: 116, dim: 'dream', who: 'cousin', q: '刷到一对情侣头像，你莫名想起了表妹。你：', options: [
+      { t: '划走', s: 0 },
+      { t: '没在意', s: 1 },
+      { t: '多看了两眼', s: 2 },
+      { t: '开始搜「兄妹头像」', s: 3 }
+    ]},
+    { id: 117, dim: 'dream', who: 'cousin', q: '你把表妹的微信备注改成了：', options: [
+      { t: '她的全名', s: 0 },
+      { t: '表妹', s: 1 },
+      { t: '一个只有你懂的昵称', s: 2 },
+      { t: '昵称后面还加了个只有你看得懂的符号', s: 3 }
+    ]},
+    { id: 118, dim: 'dream', who: 'cousin', q: '表妹问「以后我交男朋友，要你同意吗」。你：', options: [
+      { t: '「不用」', s: 0 },
+      { t: '「随便你」', s: 1 },
+      { t: '「起码让我看看」', s: 2 },
+      { t: '「要」，说得还挺认真', s: 3 }
+    ]},
+    { id: 119, dim: 'dream', who: 'tang', q: '家族群发了一张全家福，你第一眼先看谁：', options: [
+      { t: '随便扫一眼', s: 0 },
+      { t: '先看自己', s: 1 },
+      { t: '先看堂妹', s: 2 },
+      { t: '只看堂妹，还放大了', s: 3 }
+    ]},
+    { id: 120, dim: 'dream', who: 'tang', q: '堂妹说「哥，你小时候真帅」。你：', options: [
+      { t: '尴尬地笑笑', s: 0 },
+      { t: '「现在也帅」', s: 1 },
+      { t: '心里挺受用', s: 2 },
+      { t: '翻出小时候的照片跟她聊了一晚上', s: 3 }
+    ]},
+    { id: 121, dim: 'dream', who: 'tang', q: '堂妹穿了条新裙子，问「哥，好看吗」。你：', options: [
+      { t: '「一般」', s: 0 },
+      { t: '「还行」', s: 1 },
+      { t: '「挺好看的」', s: 2 },
+      { t: '认真看了看，说「你穿什么都好看」', s: 3 }
+    ]},
+    { id: 122, dim: 'dream', who: 'tang', q: '你想象过堂妹长大以后的样子。你：', options: [
+      { t: '从没想过', s: 0 },
+      { t: '偶尔', s: 1 },
+      { t: '会想', s: 2 },
+      { t: '想得挺远，连她以后住哪都想过', s: 3 }
+    ]},
+    { id: 123, dim: 'dream', who: 'tang', q: '你刷到一个「骨科」梗图，评论区都在起哄。你：', options: [
+      { t: '看不懂', s: 0 },
+      { t: '划走', s: 1 },
+      { t: '笑了一下', s: 2 },
+      { t: '转发给了堂妹', s: 3 }
+    ]},
+    { id: 124, dim: 'dream', who: 'tang', q: '堂妹发朋友圈说「好想谈恋爱」。你：', options: [
+      { t: '划过去', s: 0 },
+      { t: '点个赞', s: 1 },
+      { t: '评论「你还小」', s: 2 },
+      { t: '私聊问「有目标了？」', s: 3 }
+    ]},
+    { id: 125, dim: 'dream', who: 'tang', q: '你把堂妹的微信置顶了。你：', options: [
+      { t: '没有', s: 0 },
+      { t: '想过，没做', s: 1 },
+      { t: '置顶了', s: 2 },
+      { t: '置顶了，还给她设了特别提示音', s: 3 }
+    ]},
+    { id: 126, dim: 'dream', who: 'tang', q: '对你来说，「妹妹」这个称呼意味着：', options: [
+      { t: '一个亲戚', s: 0 },
+      { t: '一个有点烦的亲戚', s: 1 },
+      { t: '一个会惦记的人', s: 2 },
+      { t: '一个想起来会笑的人', s: 3 }
+    ]},
+    /* ---------- tsun 傲娇指数（新增 24） ---------- */
+    { id: 127, dim: 'tsun', who: 'sister', q: '妹妹抱着你说「哥你真好」。你：', options: [
+      { t: '「有事说事」', s: 0 },
+      { t: '「少来」', s: 1 },
+      { t: '「知道就好」', s: 2 },
+      { t: '「那你以后对我好点」', s: 3 }
+    ]},
+    { id: 128, dim: 'tsun', who: 'sister', q: '妹妹放学路上给你带了杯奶茶。你：', options: [
+      { t: '「我不喝这个」', s: 0 },
+      { t: '「放那吧」', s: 1 },
+      { t: '「哟，太阳打西边出来了」', s: 2 },
+      { t: '喝完还把杯子洗干净留着了', s: 3 }
+    ]},
+    { id: 129, dim: 'tsun', who: 'sister', q: '妹妹尝了一口你做的饭，说「哥你做饭还挺好吃」。你：', options: [
+      { t: '「难吃就直说」', s: 0 },
+      { t: '「凑合吃」', s: 1 },
+      { t: '「那当然」', s: 2 },
+      { t: '「那以后天天给你做」', s: 3 }
+    ]},
+    { id: 130, dim: 'tsun', who: 'sister', q: '你嘴上说「别老进我房间」，但她的零食总出现在你桌上。你：', options: [
+      { t: '把她东西扔回去', s: 0 },
+      { t: '假装没看见', s: 1 },
+      { t: '吃掉，还发消息说「下次多买点」', s: 2 },
+      { t: '自己也往她桌上放东西', s: 3 }
+    ]},
+    { id: 131, dim: 'tsun', who: 'sister', q: '朋友问「你妹最近怎么样」。你：', options: [
+      { t: '「不知道」', s: 0 },
+      { t: '「老样子」', s: 1 },
+      { t: '「挺好的」', s: 2 },
+      { t: '一下子说了一堆，朋友都听愣了', s: 3 }
+    ]},
+    { id: 132, dim: 'tsun', who: 'sister', q: '妹妹考了全班第一，第一时间跑来找你。你：', options: [
+      { t: '「哦」', s: 0 },
+      { t: '「不错」', s: 1 },
+      { t: '「请客」，然后真请了', s: 2 },
+      { t: '比她本人还高兴，逢人就说', s: 3 }
+    ]},
+    { id: 133, dim: 'tsun', who: 'sister', q: '妹妹借走你的卫衣，还回来时上面带着她的味道。你：', options: [
+      { t: '直接扔洗衣机', s: 0 },
+      { t: '没说啥，照常穿', s: 1 },
+      { t: '闻了一下', s: 2 },
+      { t: '又多穿了两天', s: 3 }
+    ]},
+    { id: 134, dim: 'tsun', who: 'sister', q: '妹妹哭着说「哥，我被人欺负了」。你：', options: [
+      { t: '「哭什么哭」', s: 0 },
+      { t: '「谁啊」', s: 1 },
+      { t: '「先别哭，说清楚」', s: 2 },
+      { t: '把她拉到身后，声音都变了', s: 3 }
+    ]},
+    { id: 135, dim: 'tsun', who: 'cousin', q: '表妹夸你「哥你好厉害」。你：', options: [
+      { t: '「少拍马屁」', s: 0 },
+      { t: '「还行」', s: 1 },
+      { t: '「那当然」', s: 2 },
+      { t: '「那你多夸两句」', s: 3 }
+    ]},
+    { id: 136, dim: 'tsun', who: 'cousin', q: '表妹给你发了个红包，说「哥，请你喝奶茶」。你：', options: [
+      { t: '不收也不回', s: 0 },
+      { t: '收了，回个「谢了」', s: 1 },
+      { t: '「不用」，然后还是收了', s: 2 },
+      { t: '收了，转头给她买了个更贵的礼物', s: 3 }
+    ]},
+    { id: 137, dim: 'tsun', who: 'cousin', q: '表妹临走时说「哥，下次还来找你玩」。你：', options: [
+      { t: '「别来了」', s: 0 },
+      { t: '「再说吧」', s: 1 },
+      { t: '「行啊」', s: 2 },
+      { t: '「随时来」，还问了下次大概什么时候', s: 3 }
+    ]},
+    { id: 138, dim: 'tsun', who: 'cousin', q: '表妹请你帮她改简历。你：', options: [
+      { t: '「自己弄」', s: 0 },
+      { t: '「发来我看看」', s: 1 },
+      { t: '改了一晚上，标了一堆批注', s: 2 },
+      { t: '改完又帮她模拟了一遍面试', s: 3 }
+    ]},
+    { id: 139, dim: 'tsun', who: 'cousin', q: '表妹寄来的特产，你尝了一口，甜得发齁。你：', options: [
+      { t: '放一边不吃了', s: 0 },
+      { t: '「太甜了」', s: 1 },
+      { t: '「还行」，然后全吃完了', s: 2 },
+      { t: '吃完还发消息说「下次多寄点」', s: 3 }
+    ]},
+    { id: 140, dim: 'tsun', who: 'cousin', q: '表妹开学前发消息说「哥，我会想你的」。你：', options: [
+      { t: '「快走吧」', s: 0 },
+      { t: '「嗯」', s: 1 },
+      { t: '「到了报个平安」', s: 2 },
+      { t: '「我也会」，然后自己先不好意思了', s: 3 }
+    ]},
+    { id: 141, dim: 'tsun', who: 'cousin', q: '表妹在朋友圈@了你，配文「我哥」。你：', options: [
+      { t: '没反应', s: 0 },
+      { t: '点个赞', s: 1 },
+      { t: '评论「干嘛」', s: 2 },
+      { t: '截图存了下来', s: 3 }
+    ]},
+    { id: 142, dim: 'tsun', who: 'cousin', q: '亲戚说「你表妹跟你真亲」。你：', options: [
+      { t: '「哪有」', s: 0 },
+      { t: '「还行吧」', s: 1 },
+      { t: '「那当然」', s: 2 },
+      { t: '「她跟谁都亲」，说完自己有点不是滋味', s: 3 }
+    ]},
+    { id: 143, dim: 'tsun', who: 'tang', q: '堂妹说「哥，帮我写个作业呗」。你：', options: [
+      { t: '「自己写」', s: 0 },
+      { t: '「没空」', s: 1 },
+      { t: '「拿来看看」', s: 2 },
+      { t: '嘴上说「下不为例」，然后写了两份', s: 3 }
+    ]},
+    { id: 144, dim: 'tsun', who: 'tang', q: '堂妹给你朋友圈点了赞。你：', options: [
+      { t: '没注意', s: 0 },
+      { t: '也给她点一个', s: 1 },
+      { t: '心里有点小得意', s: 2 },
+      { t: '特意又发了一条，等她来点赞', s: 3 }
+    ]},
+    { id: 145, dim: 'tsun', who: 'tang', q: '堂妹说「哥，你变帅了」。你：', options: [
+      { t: '「你谁啊」', s: 0 },
+      { t: '「少贫」', s: 1 },
+      { t: '「本来就帅」', s: 2 },
+      { t: '「再说一遍」，然后笑了', s: 3 }
+    ]},
+    { id: 146, dim: 'tsun', who: 'tang', q: '堂妹给你转了二十块，说「哥，帮我带杯奶茶」。你：', options: [
+      { t: '「自己点外卖」', s: 0 },
+      { t: '收钱，带一杯', s: 1 },
+      { t: '不收，自己买', s: 2 },
+      { t: '带了两杯，还多买了她爱吃的', s: 3 }
+    ]},
+    { id: 147, dim: 'tsun', who: 'tang', q: '你嘴上说「别老熬夜」，转头自己刷手机到两点。你：', options: [
+      { t: '关掉手机睡了', s: 0 },
+      { t: '继续刷', s: 1 },
+      { t: '给她发消息「睡了吗」', s: 2 },
+      { t: '第二天跟她说「我陪你一起早睡」', s: 3 }
+    ]},
+    { id: 148, dim: 'tsun', who: 'tang', q: '堂妹考试通过，第一时间告诉你。你：', options: [
+      { t: '「哦」', s: 0 },
+      { t: '「恭喜」', s: 1 },
+      { t: '「意料之中」', s: 2 },
+      { t: '「我就知道」，然后发了条朋友圈', s: 3 }
+    ]},
+    { id: 149, dim: 'tsun', who: 'tang', q: '堂妹问「哥，你是不是不喜欢我」。你：', options: [
+      { t: '「嗯」', s: 0 },
+      { t: '「没有」', s: 1 },
+      { t: '「想什么呢」', s: 2 },
+      { t: '「不喜欢你还能喜欢谁」，说完自己先红了脸', s: 3 }
+    ]},
+    { id: 150, dim: 'tsun', who: 'tang', q: '家族群里堂妹说「我哥最靠谱」。你：', options: [
+      { t: '不吭声', s: 0 },
+      { t: '「少来」', s: 1 },
+      { t: '「还行」', s: 2 },
+      { t: '「那当然」，然后默默把她那句话截了图', s: 3 }
+    ]},
   ];
 
   /* ============================================================
@@ -674,24 +1395,64 @@
   const CIRC = 2 * Math.PI * 52;
 
   const MODES = {
-    quick: { key: 'quick', name: '快速测试', count: 10 },
-    full:  { key: 'full',  name: '完整测试', count: 30 }
+    quick: { key: 'quick', name: '快速测试', count: 10, perDim: 2 },
+    full:  { key: 'full',  name: '完整测试', count: 30, perDim: 6 }
   };
-
-  const QUICK_QUESTIONS = QUESTIONS.filter(function (q) { return q.quick; });
 
   const WHO_LABELS = { sister: '亲妹', cousin: '表妹', tang: '堂妹' };
 
   const state = {
     mode: 'full',
     index: 0,
+    paper: [],
     answers: new Map(),
-    options: [],
+    options: {},
     result: null
   };
 
   function activeList() {
-    return state.mode === 'quick' ? QUICK_QUESTIONS : QUESTIONS;
+    return state.paper;
+  }
+
+  /* ============================================================
+     抽题：从 150 题库里随机组一套卷子
+     ============================================================ */
+
+  function sampleN(pool, n) {
+    const copy = pool.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy.slice(0, n);
+  }
+
+  function shuffleAll(arr) {
+    return sampleN(arr, arr.length);
+  }
+
+  function questionsOf(dim, who) {
+    return QUESTIONS.filter(function (q) {
+      return q.dim === dim && (!who || q.who === who);
+    });
+  }
+
+  // 完整：每维 亲/表/堂 各 2 题；快速：每维 亲妹 1 题 + 表/堂 1 题
+  function drawPaper(mode) {
+    const picked = [];
+    DIMENSIONS.forEach(function (d) {
+      if (mode === 'full') {
+        ['sister', 'cousin', 'tang'].forEach(function (w) {
+          picked.push.apply(picked, sampleN(questionsOf(d.key, w), 2));
+        });
+      } else {
+        picked.push.apply(picked, sampleN(questionsOf(d.key, 'sister'), 1));
+        picked.push.apply(picked, sampleN(questionsOf(d.key).filter(function (q) {
+          return q.who !== 'sister';
+        }), 1));
+      }
+    });
+    return shuffleAll(picked);
   }
 
   const el = {
@@ -749,8 +1510,9 @@
   }
 
   function initOptions() {
-    state.options = QUESTIONS.map(function (q) {
-      return seededShuffle(q.options, q.id);
+    state.options = {};
+    QUESTIONS.forEach(function (q) {
+      state.options[q.id] = seededShuffle(q.options, q.id);
     });
   }
 
@@ -801,7 +1563,7 @@
     const list = activeList();
     const i = state.index;
     const q = list[i];
-    const opts = state.options[q.id - 1];
+    const opts = state.options[q.id];
     const picked = state.answers.get(q.id);
 
     el.qIndex.textContent = pad2(i + 1);
@@ -869,6 +1631,7 @@
 
   function startQuiz(mode) {
     state.mode = MODES[mode] ? mode : 'full';
+    state.paper = drawPaper(state.mode);
     state.index = 0;
     state.answers.clear();
     state.result = null;
@@ -888,7 +1651,7 @@
 
     list.forEach(function (q) {
       const oi = state.answers.get(q.id);
-      const opt = state.options[q.id - 1][oi];
+      const opt = state.options[q.id][oi];
       if (!opt) return;
       raw += opt.s;
       dims[q.dim] += opt.s;
@@ -1104,13 +1867,16 @@
     if (demo && LEVELS[demoLv - 1]) {
       const level = LEVELS[demoLv - 1];
       const target = Math.round((level.min + level.max) / 2);
-      const base = Math.floor(target / QUESTIONS.length);
-      const rem = target % QUESTIONS.length;
       state.mode = 'full';
+      state.paper = drawPaper('full');
       state.answers.clear();
-      QUESTIONS.forEach(function (q, i) {
+      const list = state.paper;
+      const raw = Math.round(target / TOTAL_SCORE * list.length * 3);
+      const base = Math.floor(raw / list.length);
+      const rem = raw % list.length;
+      list.forEach(function (q, i) {
         const want = base + (i < rem ? 1 : 0);
-        let oi = state.options[q.id - 1].findIndex(function (o) { return o.s === want; });
+        let oi = state.options[q.id].findIndex(function (o) { return o.s === want; });
         if (oi < 0) oi = 0;
         state.answers.set(q.id, oi);
       });
