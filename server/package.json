@@ -1,0 +1,16 @@
+{
+  "name": "brocon-siscon-match-server",
+  "version": "1.0.0",
+  "description": "兄控×妹控聚集地 · 随机匹配聊天 WebSocket 服务器",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_clients.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {
+    "ws": "^8.17.0"
+  }
+}
