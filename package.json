@@ -1,0 +1,16 @@
+{
+  "name": "brocon-siscon-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "兄控×妹控聚集地 · 仓库根 package.json（让 Render 自动识别 Node 项目并启动服务器）",
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node server/test_clients.js"
+  },
+  "dependencies": {
+    "ws": "^8.17.0"
+  }
+}
